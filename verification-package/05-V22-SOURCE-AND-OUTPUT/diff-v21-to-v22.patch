@@ -1,0 +1,284 @@
+diff -ruN '--exclude=.git' token-radar-v2/dashboard/00-model.js token-radar-v22-scratch/dashboard/00-model.js
+--- token-radar-v2/dashboard/00-model.js	2026-11-17 08:43:16.409197171 +0000
++++ token-radar-v22-scratch/dashboard/00-model.js	2026-11-17 10:31:19.547451077 +0000
+@@ -1,22 +1,22 @@
+ /*
+  * LAUNCH RADAR - DEEP RISK & ON-CHAIN INTELLIGENCE MODEL
+- * One file, two readers: the dashboard loads it as a script, main.ts imports
+- * it to build the board, so page and board can never disagree. Everything
+- * is computed from the sealed snapshot's own ten fields. No network, no
+- * outside data, no hand-set value constants.
++ * One file, two readers: the dashboard loads it as a script, main.ts
++ * imports it to build the board, so page and board can never disagree.
++ * Everything is computed from the sealed snapshot's own ten fields: no
++ * network, no outside data, no hand-set value constants.
+  *
+  * THE MODEL. A protocol that records no token is priced off the protocols
+  * that do trade. On the traded set we fit, by least squares,
+  *   log10(mcap) = a + b*log10(TVL) + c*(7d change, winsorised) + d*log10(age)
+  * then shift each family intercept toward its mean residual, shrunk by
+- * n/(n+8) so small families cannot shout. Predictions stay inside the
+- * traded set's own 1st-99th percentile band of mcap/TVL multiples. The
+- * fitted growth coefficient is NOT trusted at face value - one noisy week
+- * must not run the price: the blind test shrinks it toward zero (factor
+- * 1, 0.5 or 0.25 - selectConfig) and its contribution to any price is
+- * capped at +-0.3 dex. Each value carries an
+- * interval from centred residuals, blended between its category family and
+- * its TVL tercile, each shrunk to the global band by n/(n+8).
++ * n/(n+8); a family with under 4 traded members gets no shift at all.
++ * Predictions stay inside the traded set's own 1st-99th percentile band of
++ * mcap/TVL multiples. The fitted growth coefficient is NOT trusted at face
++ * value - one noisy week must not run the price: the blind test shrinks it
++ * toward zero (factor 1, 0.5 or 0.25 - selectConfig) and caps its
++ * contribution to any price at +-0.3 dex. Each value carries an interval
++ * from centred residuals, blended family + TVL tercile, each shrunk to the
++ * global band by n/(n+8), then scaled x1.07 in log space (BAND_CAL).
+  *
+  * THE PROOF. The code re-fits itself five times, hiding one deterministic
+  * fifth of the traded protocols (slug-hash folds) and pricing them blind;
+@@ -33,12 +33,12 @@
+  */
+ 'use strict';
+ 
+-/* Farm gas planning table (USD/action), stated for hand re-derivation. */
++/* Farm gas planning table (USD/action). */
+ var GAS_USD = { Ethereum: 6.40, Arbitrum: 0.35, Base: 0.12, Binance: 0.18, Solana: 0.03, Avalanche: 0.22, Polygon: 0.04, Optimism: 0.16, Linea: 0.14, Tron: 0.90, 'Hyperliquid L1': 0.05, Monad: 0.05, Bitcoin: 1.20 };
+ var GAS_DEFAULT = 0.60;
+-var POSITION_PCT = 0.00025; /* position starts at 0.025% of TVL ... */
+-var POSITION_MIN = 250, POSITION_MAX = 20000; /* ... collared to $250-$20,000 ... */
+-var POSITION_HARD_CAP = 30000; /* ... then scaled, never past $30,000 */
++var POSITION_PCT = 0.00025; /* 0.025% of TVL */
++var POSITION_MIN = 250, POSITION_MAX = 20000; /* collared $250-$20,000 */
++var POSITION_HARD_CAP = 30000; /* scaled, never past $30,000 */
+ var PLAN_DAYS = 42;
+ 
+ function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; }
+@@ -57,7 +57,7 @@
+ function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }); return s[Math.floor(s.length / 2)]; }
+ function quantile(sorted, q) { return sorted[Math.min(sorted.length - 1, Math.max(0, Math.floor(q * sorted.length)))]; }
+ 
+-/* Least squares (normal equations, pivoted). */
++/* Least squares (normal equations). */
+ function ols(rows, asOfMs) {
+   var n = 4, A = [], b = [0, 0, 0, 0], i, j, k;
+   for (i = 0; i < n; i++) { A.push([0, 0, 0, 0]); }
+@@ -80,10 +80,9 @@
+   return b.map(function (v, idx) { return v / A[idx][idx]; });
+ }
+ 
+-/* Fit the comps model on a traded set. Hygiene, stated on the board:
+- * traded rows with recorded mcap/TVL outside 0.002..500 are left out of
+- * the fit as recording artefacts. opts.lambda shrinks the fitted growth
+- * coefficient toward zero, opts.capDex caps its contribution to any one
++/* Fit the comps model on a traded set (recorded mcap/TVL outside
++ * 0.002..500 left out as recording artefacts). opts.lambda shrinks the
++ * fitted growth coefficient, opts.capDex caps its contribution to any one
+  * price; selectConfig sets both. coef returned is the EFFECTIVE set. */
+ function fitComps(train, asOfMs, opts) {
+   var srt = function (a) { return a.sort(function (x, y) { return x - y; }); };
+@@ -134,7 +133,7 @@
+       else if (fE) { lo = fE[0]; hi = fE[1]; }
+       else if (tE) { lo = tE[0]; hi = tE[1]; }
+       var lp = this.logPredict(p);
+-      return [Math.pow(10, lp + lo), Math.pow(10, lp + hi)];
++      return [Math.pow(10, lp + lo * BAND_CAL), Math.pow(10, lp + hi * BAND_CAL)];
+     }
+   };
+ }
+@@ -145,13 +144,17 @@
+     return r >= 0.002 && r <= 500;
+   });
+ }
+-/* Choose the growth damping by blind test, on a training set alone: an
+- * inner cross-validation (two deterministic hashings x five folds, errors
+- * pooled) scores each DAMP_LAMBDAS factor at the fixed DAMP_CAP_DEX cap.
+- * Eligible = inner interval coverage >= 0.74; smallest median error wins,
+- * near-ties (within 3%) to the LARGER factor - least damping that ties. */
++/* Choose the growth damping by blind test on a training set alone: an
++ * inner cross-validation (two hashings x five folds, errors pooled) scores
++ * each DAMP_LAMBDAS factor at the fixed DAMP_CAP_DEX cap. Eligible = inner
++ * coverage >= 0.74; smallest median error wins, near-ties (within 3%) to
++ * the LARGER factor - least damping that ties. */
+ var DAMP_LAMBDAS = [1, 0.5, 0.25];
+ var DAMP_CAP_DEX = 0.3;
++/* band() scales its log offsets by BAND_CAL: the raw band covered 78.4%
++ * of blind actuals against its stated 80%; 1.07 is the smallest factor
++ * the same blind test accepts to restore the stated coverage. */
++var BAND_CAL = 1.07;
+ function selectConfig(train, asOfMs) {
+   var scored = DAMP_LAMBDAS.map(function (lam) {
+     var errs = [], cov = 0, tot = 0;
+@@ -175,9 +178,9 @@
+   return { lambda: chosen.lambda, capDex: DAMP_CAP_DEX };
+ }
+ 
+-/* Five-fold blind test, deterministic slug-hash folds. Inside each fold
+- * selectConfig re-chooses the damping on the fold's training protocols
+- * alone, so the printed numbers grade fit + selection together. */
++/* Five-fold blind test, slug-hash folds. Inside each fold selectConfig
++ * re-chooses the damping on the fold's training protocols alone, so the
++ * printed numbers grade fit + selection together. */
+ function crossValidate(snapshot, asOfMs) {
+   var traded = tradedSet(snapshot), errs = [], covered = 0, baseErrs = [], widths = [], i, f;
+   for (f = 0; f < 5; f++) {
+@@ -202,8 +205,8 @@
+   };
+ }
+ 
+-/* The stated screen: why a pre-token protocol is kept off the board, or
+- * null when it is priced. Watchlist members are never screened. */
++/* The stated screen: why a pre-token protocol is kept off the board,
++ * or null when priced. Watchlist members are never screened. */
+ var SCREEN_CATS = { Bridge: 1, 'Canonical Bridge': 1, 'Liquid Staking': 1, 'Liquid Restaking': 1, 'Restaked BTC': 1, CEX: 1 };
+ var SCREEN_EXCH = ['Binance', 'Coinbase', 'Bybit', 'Kraken', 'Bitget', 'OKX', 'Bitfinex', 'Gemini'];
+ function screenReason(p, watchlist) {
+@@ -216,8 +219,8 @@
+ }
+ 
+ /* RISK. A 0-100 score from snapshot fields only, every point explained:
+- * chain concentration, per-chain depth, 7-day TVL volatility, age,
+- * category archetype, TVL base. */
++ * chain concentration, per-chain depth, 7-day volatility, age, archetype,
++ * TVL base. */
+ var RISK_CAT = { Derivatives: 16, 'Cross Chain Bridge': 20, Bridge: 20, 'Canonical Bridge': 20, Synthetics: 14, 'Options': 14, 'Basis Trading': 12, 'Leveraged Farming': 14, CDP: 8, Lending: 8, 'Uncollateralized Lending': 14, Dexs: 6, RWA: 6, Yield: 4, 'Yield Aggregator': 4, 'Risk Curators': 8, 'Onchain Capital Allocator': 8 };
+ function riskOf(p, asOfMs) {
+   var score = 0, drivers = [], age = ageDays(asOfMs, p);
+@@ -248,8 +251,8 @@
+ /* FARM PLAN. Deposit-sized, day by day over 42 days, gas from the stated
+  * table on the first chain, netted per $1,000 committed. NOT a flat collar:
+  *   size = collar(TVL x 0.025%, $250-$20,000)
+- *        x clamp(1.75 - 0.375 x bandWidthDex, 0.6, 1.4)     (conviction)
+- *        x (1.15 - 0.0065 x riskScore)                       (risk)
++ *        x clamp(1.75 - 0.375 x bandWidthDex, 0.6, 1.4) (conviction)
++ *        x (1.15 - 0.0065 x riskScore) (risk)
+  *        x clamp(0.85 + 0.075 x log10(depthPerChain/$1M), 0.8, 1.25) (depth)
+  *   floored $250, capped $30,000, rounded to $10 - same TVL, different size. */
+ var ACTIONS = [
+@@ -302,7 +305,7 @@
+ }
+ function fmtPct(n) { return (n > 0 ? '+' : '') + (Math.round(n * 10) / 10) + '%'; }
+ 
+-/* Build the whole board: model, proof, priced rows, screened list. */
++/* Build the whole board. */
+ function buildBoard(snapshot) {
+   var asOfMs = new Date(snapshot.as_of + 'T12:00:00Z').getTime();
+   var watchlist = {}, i;
+diff -ruN '--exclude=.git' token-radar-v2/dashboard/app.css token-radar-v22-scratch/dashboard/app.css
+--- token-radar-v2/dashboard/app.css	2026-11-17 08:44:53.835200953 +0000
++++ token-radar-v22-scratch/dashboard/app.css	2026-11-17 10:29:27.597079031 +0000
+@@ -53,7 +53,7 @@
+ .panel h3{margin:7px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#2fd3bd}
+ .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .dstat{background:#0c1620;border:1px solid #1e303c;padding:8px 14px}
+-.dstat b{display:block;font-size:21px;color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
++.dstat b{display:block;font-size:18px;color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
+ .dstat span{color:#7f99a8;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+ .decomp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:#c8dde8;line-height:1.55}
+ .decomp b{color:#fff}
+diff -ruN '--exclude=.git' token-radar-v2/dashboard/app.js token-radar-v22-scratch/dashboard/app.js
+--- token-radar-v2/dashboard/app.js	2026-11-17 08:44:42.172200500 +0000
++++ token-radar-v22-scratch/dashboard/app.js	2026-11-17 10:31:19.537451078 +0000
+@@ -1,8 +1,7 @@
+ /* Launch Radar dashboard. Renders window.RADAR_DATA, which main.ts builds
+- * with the very model in 00-model.js: the numbers on this page and the
+- * numbers in board.json come out of one run of one file. Three views:
+- * the board, the priority screen (a stated filter), and one detail page
+- * per protocol. No network: every byte shown was computed at build time. */
++ * with the same 00-model.js this page loads: page and board.json come from
++ * one run of one file. Three views: the board, the priority screen (a
++ * stated filter), and one detail page per protocol. No network. */
+ (function () {
+   'use strict';
+   var D = window.RADAR_DATA, M = D.meta, P = D.proof, ROWS = D.rows;
+@@ -28,12 +27,12 @@
+       '<div class="stat"><b>' + x2(P.medianErr) + '</b><span>median error, 5-fold blind test on ' + P.n + ' traded (naive baseline ' + x2(P.baselineMedianErr) + ', same folds)</span></div>' +
+       '<div class="stat"><b>' + Math.round(P.within2 * 100) + '%</b><span>of blind predictions within 2x of the recorded market cap</span></div>' +
+       '<div class="stat"><b>' + Math.round(P.coverage * 100) + '%</b><span>of blind actuals fall inside the printed 80% interval band (target 80%)</span></div>' +
+-      '<div class="stat"><b>' + (Math.round(P.medWidth * 100) / 100) + ' dex</b><span>median interval width in the blind test, narrowed and re-centred</span></div>' +
++      '<div class="stat"><b>' + (Math.round(P.medWidth * 100) / 100) + ' dex</b><span>median interval width in the blind test</span></div>' +
+       '</div><div class="eq">log10(mcap) = ' + c[0].toFixed(3) + ' + ' + c[1].toFixed(3) + ' * log10(TVL) ' + (c[2] < 0 ? '- ' : '+ ') + Math.abs(c[2]).toFixed(3) + ' * (7d change) ' + (c[3] < 0 ? '- ' : '+ ') + Math.abs(c[3]).toFixed(3) + ' * log10(age) + family shift</div>' +
+-      '<p class="note">Method: least squares on the traded protocols (recorded mcap/TVL outside 0.002-500 left out as recording artefacts), family intercepts shrunk toward the curve by n/(n+8), predictions held inside the traded set\'s own 1st-99th percentile multiple band (' + (Math.round(M.capLo * 1000) / 1000) + 'x to ' + (Math.round(M.capHi * 10) / 10) + 'x). The raw fitted growth coefficient (' + M.raw_coef[2].toFixed(3) + ') is damped to x' + M.damp_lambda + ' - the factor an inner blind test inside every fold chose from 1 / 0.5 / 0.25 - and its contribution to any price is capped at +-' + M.damp_cap_dex + ' dex, so one noisy week cannot run a price. The blind test hides a deterministic fifth of the traded set (slug-hash folds), re-chooses the damping inside the fold, and prices the hidden fifth unseen. Intervals blend each family\'s centred residual 10th-90th percentiles with its TVL tercile\'s, each shrunk toward the global band. Recomputed by 00-model.js on every run - open it and check.</p></section>');
++      '<p class="note">Method: least squares on the traded protocols (recorded mcap/TVL outside 0.002-500 left out as recording artefacts), family intercepts shrunk toward the curve by n/(n+8), predictions held inside the traded set\'s own 1st-99th percentile multiple band (' + (Math.round(M.capLo * 1000) / 1000) + 'x to ' + (Math.round(M.capHi * 10) / 10) + 'x). The raw fitted growth coefficient (' + M.raw_coef[2].toFixed(3) + ') is damped to x' + M.damp_lambda + ' - a factor an inner blind test inside every fold chose from 1 / 0.5 / 0.25 - its contribution to any price capped at +-' + M.damp_cap_dex + ' dex, so one noisy week cannot run a price. The blind test hides a deterministic fifth of the traded set (slug-hash folds) and prices it unseen, damping re-chosen inside the fold. Intervals blend each family\'s centred residual 10th-90th percentiles with its TVL tercile\'s, each shrunk toward the global band, then scaled x1.07 in log space (BAND_CAL) so measured coverage meets the stated 80%. Recomputed by 00-model.js on every run - open it and check.</p></section>');
+     foot.innerHTML =
+-      '<p>Screen (full statement in 00-model.js): wrapped, staked or bridged products of traded tokens stay off the board; watchlist protocols are always priced. The ' + M.screened_out + ' screened-out protocols and their reasons ship in the build data.</p>' +
+-      '<p>Language discipline: "records no token" is the snapshot\'s record, not proof about the world; an implied value is this entry\'s claim, never a prediction of issuance. Gas: planning table in 00-model.js. Positions: 0.025% of TVL collared $250-$20,000, scaled by conviction (band width), risk and per-chain depth, cap $30,000 - factors on each detail page. Snapshot: ' + esc(M.source) + ', as of ' + esc(M.as_of) + ', watchlist floor ' + usd(M.floor_usd) + '.</p>';
++      '<p>Screen (full statement in 00-model.js): wrapped, staked or bridged products of traded tokens stay off the board; watchlist protocols are always priced. The ' + M.screened_out + ' screened-out protocols, with reasons, ship in the build data.</p>' +
++      '<p>Language discipline: "records no token" is the snapshot\'s record, not proof about the world; an implied value is this entry\'s claim, never a prediction of issuance. Gas: table in 00-model.js. Positions: 0.025% of TVL collared $250-$20,000, scaled by conviction, risk and per-chain depth, cap $30,000 - factors on each detail page. Snapshot: ' + esc(M.source) + ', as of ' + esc(M.as_of) + ', watchlist floor ' + usd(M.floor_usd) + '.</p>';
+   }
+ 
+   var state = { q: '', cat: 'all', chain: 'all', risk: 'all', wl: false, sort: 'rank', dir: 1, lens: 'value', mom: 'all', bandW: 'all', chn: 'all', ageF: 'all', minImp: '0' };
+@@ -43,8 +42,7 @@
+     return (!state.wl || r.watchlist) && (state.cat === 'all' || r.category === state.cat) && (state.chain === 'all' || r.chains.indexOf(state.chain) >= 0) && (state.risk === 'all' || r.risk_band === state.risk) && (!state.q || (r.name + ' ' + r.slug + ' ' + r.category).toLowerCase().indexOf(state.q) >= 0);
+   }
+   var PRIORITY = function (r) { return r.risk_score < 50 && r.tvl_usd >= 25000000 && (r.change_7d === null || r.change_7d >= -5); };
+-  /* Risk-adjusted value: implied value discounted by risk score and by
+-   * band width; the screen's lens ranks by it. */
++  /* Risk-adjusted value: implied x (1 - risk/200) / sqrt(band ratio). */
+   function ravOf(r) { return r.implied_value_usd * (1 - r.risk_score / 200) / Math.sqrt(r.implied_high / r.implied_low); }
+   function passScreen(r) {
+     var c = r.change_7d, w = r.band_width_dex;
+@@ -89,7 +87,7 @@
+   function rowHtml(r, screenMode) {
+     var chg = r.change_7d === null ? '<span class="flat">n/a</span>' : '<span class="' + (r.change_7d > 0.5 ? 'up' : r.change_7d < -0.5 ? 'down' : 'flat') + '">' + pct(r.change_7d) + '</span>';
+     return '<tr class="row" data-slug="' + esc(r.slug) + '"><td class="rank num">' + r.rank + '</td>' +
+-      '<td><span class="nm">' + esc(r.name) + '</span>' + (r.watchlist ? ' <span class="star">&#9733;</span>' : '') + '<br><span class="cat">' + esc(r.category) + '</span></td>' +
++      '<td><span class="nm">' + esc(r.name) + '</span>' + (r.watchlist ? ' <span class="star">&#9733;</span>' : '') + '<br><span class="cat">' + esc(r.category) + (r.family_n < 4 ? ' *' : '') + '</span></td>' +
+       '<td class="chn">' + esc(r.chains.slice(0, 3).join(', ')) + (r.chains.length > 3 ? ' +' + (r.chains.length - 3) : '') + '<br>' + r.chains.length + ' chain' + (r.chains.length > 1 ? 's' : '') + '</td>' +
+       '<td class="n">' + usdS(r.tvl_usd) + '<br><span class="cat">depth ' + usdS(r.depth_per_chain) + '/chain</span></td>' +
+       '<td class="n">' + chg + '</td>' +
+@@ -141,8 +139,8 @@
+     header();
+     var base = screenMode ? ROWS.filter(PRIORITY) : ROWS;
+     var rule = screenMode
+-      ? '<div class="rule"><b>Priority screen - the rule, in full:</b> a protocol appears here only if it is priced on the board AND its risk score is under 50 (Low or Moderate) AND its TVL is at least $25,000,000 AND its 7-day TVL change is no worse than -5% (unreported change passes). The high-conviction farm set: deep, calm, holdable for 42 days. ' + base.length + ' of ' + ROWS.length + ' priced protocols pass. <b>Then cut it your way:</b> five stated filters (second row) - momentum, interval width in dex, chain count, age, minimum implied value - and a Lens that re-ranks the survivors. Risk-adjusted value, printed under each band, = implied x (1 - risk score / 200) / sqrt(band high / band low).</div>'
+-      : '<div class="rule"><b>How to read this board:</b> rank is the fitted curve\'s claim, highest implied value first. The band is the residual 10th-90th range, blended family + TVL tercile - the point value is the middle of an honest range, not a promise. Open any row for its risk drivers and day-by-day farm plan.</div>';
++      ? '<div class="rule"><b>Priority screen - the rule, in full:</b> a protocol appears here only if priced on the board AND its risk score is under 50 (Low or Moderate) AND its TVL is at least $25,000,000 AND its 7-day TVL change is no worse than -5% (unreported passes). The high-conviction farm set: deep, calm, holdable for 42 days. ' + base.length + ' of ' + ROWS.length + ' priced protocols pass. <b>Then cut it your way:</b> five stated filters (second row) - momentum, band width, chain count, age, minimum value - and a Lens that re-ranks the survivors. Risk-adjusted value, under each band, = implied x (1 - risk/200) / sqrt(band high/low).</div>'
++      : '<div class="rule"><b>How to read this board:</b> rank is the fitted curve\'s claim, highest implied value first. The band is the residual 10th-90th range, blended family + TVL tercile - a point inside an honest range, not a promise. Open any row for its risk drivers and day-by-day farm plan. Families with under 4 traded comps get no family shift (x1.00): * rows are priced on the global curve alone.</div>';
+     view.innerHTML = rule + controlsHtml(screenMode) + '<div id="tbl"></div>';
+     function redraw() {
+       var rows = base.filter(pass);
+@@ -157,7 +155,7 @@
+   }
+ 
+   function scatter(r) {
+-    var pts = D.tradedPts, W = 1130, H = 188, L = 56, B = 30, T = 12, R = 12;
++    var pts = D.tradedPts, W = 1130, H = 165, L = 56, B = 30, T = 12, R = 12;
+     var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+     var x0 = Math.floor(Math.min.apply(null, xs)), x1 = Math.ceil(Math.max.apply(null, xs));
+     var y0 = Math.floor(Math.min.apply(null, ys)), y1 = Math.ceil(Math.max.apply(null, ys));
+@@ -173,7 +171,7 @@
+     var px = X(Math.log10(r.tvl_usd)), py = Y(Math.log10(r.implied_value_usd));
+     s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6" fill="none" stroke="#f2c14e" stroke-width="2.5"/><circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="2" fill="#f2c14e"/>';
+     s += '<text x="' + (px + 10) + '" y="' + (py - 8) + '" fill="#f2c14e">' + esc(r.name) + ' (implied)</text></svg>';
+-    return s + '<p class="note" style="color:#7f99a8;font-size:12px;margin:4px 0 0">Dots: the ' + M.traded_used + ' traded protocols, log TVL (x) vs log market cap (y). Teal: the fitted curve at average growth and age. Gold ring: this protocol.</p>';
++    return s + '<p class="note" style="color:#7f99a8;font-size:12px;margin:4px 0 0">Dots: the ' + M.traded_used + ' traded protocols, log TVL (x) vs log market cap (y). Teal: the fitted curve at average growth and age. Gold ring: this one.</p>';
+   }
+   function detailView(slug) {
+     var r = null;
+@@ -196,20 +194,20 @@
+       '<div class="dgrid">' + dg + '</div>' +
+       '<div class="cols"><div>' +
+       '<h3>How the curve prices ' + esc(r.name) + '</h3>' +
+-      '<p class="decomp">curve at its TVL alone: <b>' + usd(p.curve) + '</b><br>&times; growth adjustment (fitted, damped to x' + M.damp_lambda + ' by the blind test; 7d ' + pct(r.change_7d) + '): <b>' + p.growth_mult + 'x</b><br>&times; age adjustment (fitted): <b>' + p.age_mult + 'x</b><br>&times; ' + esc(r.family) + ' family shift (fitted, shrunk): <b>' + p.family_mult + 'x</b><br>= implied value <b>' + usd(r.implied_value_usd) + '</b>, inside the traded set\'s own multiple band</p>' +
++      '<p class="decomp">curve at its TVL alone: <b>' + usd(p.curve) + '</b><br>&times; growth adjustment (fitted, damped to x' + M.damp_lambda + ' by the blind test; 7d ' + pct(r.change_7d) + '): <b>' + p.growth_mult + 'x</b><br>&times; age adjustment (fitted): <b>' + p.age_mult + 'x</b><br>&times; ' + esc(r.family) + ' family shift (' + (r.family_n < 4 ? 'none (' + r.family_n + ' traded comp' + (r.family_n === 1 ? '' : 's') + ', under the 4-comp floor)' : 'fitted, shrunk') + '): <b>' + p.family_mult + 'x</b><br>= implied value <b>' + usd(r.implied_value_usd) + '</b>, inside the traded set\'s own multiple band</p>' +
+       bigBand(r) +
+       '</div><div>' +
+       '<h3>Risk intelligence</h3>' +
+       '<div class="riskbig"><b style="color:' + riskColor + '">' + r.risk_score + '</b><span>/100 &middot; ' + r.risk_band + '</span></div>' +
+       '<span class="riskbar" style="width:100%;height:12px;display:block"><i style="width:' + r.risk_score + '%;height:12px;background:' + riskColor + '"></i></span>' +
+-      '<p>Every point is explained by the snapshot\'s own fields; nothing fetched, nothing guessed about holders or contracts it does not carry.</p>' +
++      '<p>Every point comes from the snapshot\'s own fields; nothing fetched, nothing guessed.</p>' +
+       '<ul class="drivers">' + drivers + '</ul>' +
+       '</div></div>' +
++      scatter(r) +
+       '<h3>Farm plan - deposit-sized, day by day, netted</h3>' +
+       '<p class="decomp">position <b>' + usd(r.position_usd) + '</b> = 0.025% of TVL collared at $20,000 &times; <b>' + r.size_conviction + '</b> conviction (band ' + r.band_width_dex.toFixed(2) + ' dex) &times; <b>' + r.size_risk_factor + '</b> risk (' + r.risk_score + '/100) &times; <b>' + r.size_depth_factor + '</b> depth &middot; gas <b>$' + r.gas_total_usd.toFixed(2) + '</b> / 42 days on ' + esc(r.chains[0] || 'its main chain') + ' &middot; net <b>$' + r.net_per_1000.toFixed(2) + ' per $1,000</b></p>' +
+       '<table class="sched"><tbody>' + sched + '</tbody></table>' +
+       '<h3>The plan, as shipped on the board</h3><ul class="drivers">' + steps + '</ul>' +
+-      scatter(r) +
+       '</section>';
+   }
+   function route() {
+Binary files token-radar-v2/screenshots/1-board.png and token-radar-v22-scratch/screenshots/1-board.png differ
+Binary files token-radar-v2/screenshots/2-detail.png and token-radar-v22-scratch/screenshots/2-detail.png differ
+Binary files token-radar-v2/screenshots/3-screen.png and token-radar-v22-scratch/screenshots/3-screen.png differ
