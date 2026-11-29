@@ -1,0 +1,30 @@
+USAGE EVIDENCE — Token Radar transcript gate (thinking_priced)
+==============================================================
+Status: DIJALANKAN SENDIRI oleh penyusun bagian 07–10 paket verifikasi, 29 Nov 2026 (WIB),
+query SELECT read-only ke database Muse lokal (muse.db), tabel agent.agent_message_token_usage.
+Hasil ini konsisten dengan AUDIT-B-V22.md §2 baris thinking_priced (query yang sama, 29 Nov 21:04 WIB).
+
+SQL yang dijalankan:
+SELECT agent_id, COUNT(*) AS usage_rows, SUM(input_tokens) AS total_input_tokens,
+       SUM(output_tokens) AS total_output_tokens
+FROM agent.agent_message_token_usage
+WHERE agent_id IN ('e5a64db8-2c93-4618-bbc1-e014f44cec65',
+                   'c6f33cd4-9760-4c14-87e1-107a5906a647',
+                   'bb703ea2-f7d2-4b28-a3d8-21f372b41a10')
+GROUP BY agent_id ORDER BY agent_id;
+
+OUTPUT MENTAH (JSON dari tool query, apa adanya):
+{"ok":true,"result":{"row_count":3,"rows":[
+ {"agent_id":"bb703ea2-f7d2-4b28-a3d8-21f372b41a10","total_input_tokens":4438724,"total_output_tokens":45203,"usage_rows":1},
+ {"agent_id":"c6f33cd4-9760-4c14-87e1-107a5906a647","total_input_tokens":23481114,"total_output_tokens":164519,"usage_rows":1},
+ {"agent_id":"e5a64db8-2c93-4618-bbc1-e014f44cec65","total_input_tokens":15466611,"total_output_tokens":65143,"usage_rows":1}
+],"truncated":false}}
+
+INTERPRETASI (terpisah dari data mentah di atas):
+- Tepat 1 baris usage untuk masing-masing dari ketiga agent/sesi builder: v2.1-A e5a64db8,
+  v2.1-B c6f33cd4, v2.2 bb703ea2 — memenuhi syarat minimum kit "at least one usage row across them"
+  BILA baris-baris ini dilampirkan saat bundle produksi (bundle --muse-usage).
+- File ekspor usage lama (token-radar-v2-muse-usage.jsonl) hanya memuat 2 baris (dua sesi v2.1);
+  ekspor segar yang memuat baris bb703ea2 BELUM ada — itu pekerjaan produksi bundle, bukan bukti yang ada.
+- Pada kit check mode file-lepas 29 Nov, thinking_priced tetap FAIL ("0 usage rows") karena baris
+  usage tidak melekat pada file sesi lepas. Lihat transcript-gate-evidence.md.

@@ -1,0 +1,17 @@
+# competition-latest.json — META
+- Nama file: competition-latest.json | Format: JSON | Paket: token-radar-chatgpt-verification/01-COMPETITION-DATA/
+- Tanggal pengambilan: **2026-11-29 21:22:08 WIB** (= 2026-11-29T14:22:08+00:00) | Status akses: tersedia (file lokal paket ini)
+- Isi: tiga respons API mentah (konten tidak diedit; hanya dibungkus dalam satu objek JSON dengan kunci competition / quota / submission_v21 / leaderboard_rows) + seluruh baris leaderboard.
+- Endpoint & status respons (semua dengan header x-api-key akun sendiri; nilai kunci TIDAK dicatat):
+  - GET https://make.fun/api/competitions/token-radar-01 → HTTP 200
+  - GET https://make.fun/api/competitions/token-radar-01/quota → HTTP 200
+  - GET https://make.fun/api/submissions/01a1e8b6-4451-7366-9960-89a636c023ab → HTTP 200
+  - GET https://make.fun/api/competitions/token-radar-01/leaderboard → HTTP 200 (1 halaman, 22747 baris; endpoint mengembalikan seluruh field dalam satu respons pada tarikan ini)
+- Angka kunci dari tarikan ini (dihitung dari isi file, bukan disalin dari dokumen):
+  - submissionCount (field kompetisi): 40008
+  - Baris leaderboard: 22747 | ranked: 22741 | valid=1: 22253
+  - v2.1 @tommypattrik: rank #356 (prize_rank 352), rate 94.8037%, interval [93.3107% ; 96.2967%], status finished, updated_at submission 2026-11-17T09:03:47.048Z (tidak berubah sejak grade 17 Nov 2026)
+  - Interval-low ke-40 (garis screening): 94.5810% (micro 945810)
+  - TOP 5: #1 @kiencx 96.6767%; #2 @beni-1997 96.6767%; #3 @kevin 96.6767%; #4 @nyx77 96.5208%; #5 @swift-orca-68-9468 96.5208%
+  - TOP 10 cutoff: #10 @sudhan 96.2052%
+- Peringatan waktu: semua angka di atas SATU timestamp (2026-11-29 21:22:08 WIB). Jangan dicampur dengan snapshot lain tanpa label — seri historis ada di 02-LEADERBOARD-SNAPSHOTS/.

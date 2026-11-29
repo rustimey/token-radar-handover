@@ -1,0 +1,61 @@
+TOKEN RADAR — EXECUTION LOGS (kompilasi catatan eksekusi yang tersimpan)
+Disusun 29 Nov 2026. Setiap blok mencantumkan sumber catatannya.
+Log mentah yang tidak tersimpan dinyatakan TIDAK ADA — tidak direkonstruksi.
+
+================================================================
+[1] KIT CHECK RESMI — v2.1 (sebelum submit 17 Nov 2026)
+Sumber: recovery-token-radar.md §2 (REPORTED)
+Hasil: 5 pass, 1 fail (transcripts_present), 14 skip, 3 at-submission.
+Item transcripts_present terselesaikan lewat bundle rantai sesi yang sah
+saat submit; submission diterima server (stage finished, gate valid=1).
+
+================================================================
+[2] SUBMIT v2.1 — 17 Nov 2026 15:53 WIB (VERIFIED via API)
+submission: 01a1e8b6-4451-7366-9960-89a636c023ab
+commit:     1a6e00b9cd6f319069c52875586b2dce509858c0
+stage:      finished | gate.valid = 1
+scores:     win_rate 0.948037 (20-0-0, 20 matches), se 0.0091,
+            interval90 [0.933107, 0.963], provisional true
+
+================================================================
+[3] GERBANG REPLIKASI SCORER LOKAL — kandidat v2.2 (17 Nov 2026)
+Sumber: build-scratch-v22-2026-11-17.md (REPORTED)
+Hasil: 7/7 LULUS — dashboard_files, board_file 204 baris,
+sorted_by_value, coverage 40/40, farm_steps, screenshots <=512 KiB,
+dossier_matches <=1,5 MiB.
+Dua run program: byte-identik. Total sumber dashboard v2.2 51.981 byte
+(<= gerbang 52.000; v2.1: 51.949).
+
+================================================================
+[4] UJI BUTA LOKAL v2.2 vs v2.1 — ronde 3 (17 Nov 2026)
+Sumber: review-buta-radar-v22-2026-11-17.md (REPORTED)
+Reviewer: 1 reviewer buta; 2 panggilan (kedua urutan penyajian A/B);
+margin 3 pada kedua panggilan -> skor 0,80 per panggilan.
+Agregat: v2.2 0,80 — v2.1 0,20. Kriteria penentu: kriteria 2
+(kalibrasi + pengungkapan); kriteria 4 memperkuat (scatter terlihat);
+kriteria 3 (farm) dimenangkan tipis oleh v2.1.
+
+================================================================
+[5] STATUS CLI — 18 Nov 2026 ±21:52 WIB (REPORTED dari recovery doc)
+can submit now: NO — kuota reputasi akun ("No entries are left for
+this account in token-radar-01 (account reputation)").
+Hard limit tersisa 17 dari 20; kuota harian 3/3 tersisa;
+entries made 3 (kept 2). Server menyatakan batas ini bukan tetap,
+dapat berubah sewaktu-waktu tanpa pemberitahuan, dan tidak ada
+langkah akun yang dapat menaikkannya.
+CATATAN: pembacaan status 29 Nov 2026 16:01 WIB menunjukkan
+can_submit TRUE lagi (VERIFIED saat pembacaan itu).
+
+================================================================
+[6] KIT CHECK RESMI + AUDIT TRANSKRIP untuk v2.2: TIDAK PERNAH
+DIJALANKAN. Kampanye ditutup Keputusan G2 (18 Nov 2026 22:25 WIB)
+sebelum kedua gerbang itu dikerjakan. Dinyatakan apa adanya.
+
+================================================================
+[7] PENARIKAN API BERKALA (VERIFIED) — contoh terakhir
+29 Nov 2026 18:51 WIB: GET /api/submissions/01a1e8b6... ->
+stage finished, valid=1, rate 94,8037%, rank #353 saat penarikan.
+29 Nov 2026 19:13 WIB: entry-watch run 27 -> rank #355 / 22.688.
+29 Nov 2026: GET /api/submissions/<id>/hindsight ->
+records [], verdicts [], appeal.allowed false ("no verdict yet").
+Snapshot mentah: token-radar-status-2026-11-29-1851.json (RAW-DATA).

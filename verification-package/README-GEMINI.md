@@ -30,6 +30,12 @@ reduced or omitted here.
   `07-TRANSCRIPT-GATE/RESTRICTED.md` for what is withheld and why, and
   `07-TRANSCRIPT-GATE/transcript-gate-evidence.md` + `usage-evidence.txt` for the
   evidence published in their place.
+- **13 binary files** — `00-INDEX.pdf` (a PDF rendering of `00-INDEX.md`, same content)
+  and the 12 dashboard screenshots (PNG) under folders 04 and 05. The channel used to
+  publish this repository carries text files only. Every binary file is listed with its
+  byte size and SHA-256 in `BINARIES-NOT-CARRIED.csv`. (ChatGPT's text delivery had the
+  same limitation; the screenshots are the dashboard views whose source, data and
+  dossier are fully included in folders 04 and 05.)
 
 ## Notes for the reviewer
 

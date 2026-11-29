@@ -1,0 +1,42 @@
+{
+  "competition": "token-radar-01",
+  "pulled_at_wib": "2026-11-24 16:01",
+  "phase": "dev",
+  "phase_ends": "2026-12-14T10:00:00Z (14 Des 17:00 WIB)",
+  "ours": {
+    "handle": "tommypattrik",
+    "rank": 256,
+    "prize_rank": 256,
+    "rate": 94.8037,
+    "low": 93.3107,
+    "high": 96.2967,
+    "record": "20-0-0",
+    "status": "finished",
+    "prize_eligible": true,
+    "submission_id": "01a1e8b6-4451-7366-9960-89a636c023ab"
+  },
+  "screening_line_rank40": {
+    "handle": "bold-shark-360",
+    "rate": 95.7219,
+    "low": 94.3891
+  },
+  "top10_cutoff_rank10": {
+    "handle": "rstrike",
+    "rate": 96.2052,
+    "low": 94.9612
+  },
+  "field_ranked": 18648,
+  "field_entries": 18654,
+  "gap_low_to_screening": 2.4112,
+  "gap_rate_to_top10": 1.4015,
+  "quota": {
+    "made": 3,
+    "kept": 2,
+    "hard_limit_left": 38,
+    "day_left": 5
+  },
+  "can_submit": true,
+  "can_submit_note": "TIDAK berubah dari snapshot 24 Nov 10:01 WIB (true) — kit lokal level 9: made 3/kept 2, hard limit 38/40, left today 5/5. Data status saja; TIDAK ada tindakan yang bergantung padanya (G2: submit dilarang). BUKAN pemicu lapor (a/b/c). Kit level 40 tersedia — TIDAK diunduh/dieksekusi (di luar ruang lingkup read-only; bukan tindakan yang diminta).",
+  "source": "GET https://make.fun/api/competitions/token-radar-01/leaderboard via curl 2x identik (HTTP 200, 50,6 MB, md5 1c8b6a730968ac2dbd19b000cb726086; field 18.648 = peringkat maksimum, 18.654 entri total) + makefun status --competition token-radar-01 (kit lokal level 9)",
+  "trigger": "none — DIAM (celah 2,41 -> 2,41, Δ 0,00 < 0,20; rank #249 -> #256, keluar TOP 150 sudah dilaporkan 20 Nov 16:01, tanpa penyeberangan baru; deadline ±20 hari)"
+}

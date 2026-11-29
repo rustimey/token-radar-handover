@@ -1,0 +1,43 @@
+{
+  "pulled_at_wib": "2026-11-19 04:02",
+  "competition": "token-radar-01",
+  "phase": "dev",
+  "phase_ends": "2026-12-14T10:00:00Z (14 Des 17:00 WIB)",
+  "ours": {
+    "handle": "tommypattrik",
+    "submission_id": "01a1e8b6-4451-7366-9960-89a636c023ab",
+    "rank": 131,
+    "rate": 94.8037,
+    "low": 93.3107,
+    "high": 96.2967,
+    "status": "finished",
+    "prize_eligible": true
+  },
+  "field_entries": 12450,
+  "field_ranked": 12448,
+  "screening_line_rank40": {
+    "handle": "tatitho",
+    "rate": 95.3929,
+    "low": 94.0016
+  },
+  "top10_cutoff_rank10": {
+    "handle": "lufi-aq",
+    "rate": 95.965,
+    "low": 94.6765
+  },
+  "top5_rank5": {
+    "handle": "nightshift-labs",
+    "rate": 96.2052
+  },
+  "gap_low_to_screening": 0.6909,
+  "gap_rate_to_top10": 1.1613,
+  "can_submit": false,
+  "quota": {
+    "made": 3,
+    "kept": 2,
+    "hard_limit_left": 17,
+    "day_left": 3
+  },
+  "trigger": "none \u2014 silent",
+  "source": "GET https://make.fun/api/competitions/token-radar-01/leaderboard + makefun status --competition token-radar-01"
+}

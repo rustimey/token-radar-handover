@@ -1,0 +1,45 @@
+{
+  "pulled_at_wib": "2026-11-20 04:01",
+  "competition": "token-radar-01",
+  "phase": "dev",
+  "phase_ends": "2026-12-14T10:00:00Z (14 Des 17:00 WIB)",
+  "ours": {
+    "handle": "tommypattrik",
+    "submission_id": "01a1e8b6-4451-7366-9960-89a636c023ab",
+    "rank": 146,
+    "prize_rank": 145,
+    "rate": 94.8037,
+    "low": 93.3107,
+    "high": 96.2967,
+    "status": "finished",
+    "prize_eligible": true,
+    "record": "20-0-0"
+  },
+  "field_entries": 13679,
+  "field_ranked": 13676,
+  "screening_line_rank40": {
+    "handle": "bagol",
+    "rate": 95.3929,
+    "low": 94.0016
+  },
+  "top10_cutoff_rank10": {
+    "handle": "hazel-harbor-63",
+    "rate": 96.0454,
+    "low": 94.7717
+  },
+  "top5_rank5": {
+    "handle": "nightshift-labs",
+    "rate": 96.2052
+  },
+  "gap_low_to_screening": 2.0822,
+  "gap_rate_to_top10": 1.2417,
+  "can_submit": false,
+  "quota": {
+    "made": 3,
+    "kept": 2,
+    "hard_limit_left": 17,
+    "day_left": 3
+  },
+  "trigger": "none — silent",
+  "source": "GET https://make.fun/api/competitions/token-radar-01/leaderboard + makefun status --competition token-radar-01 (kit-local level 9, status read OK)"
+}
