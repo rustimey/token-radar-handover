@@ -1,0 +1,221 @@
+{
+  "competition": "token-radar-01",
+  "phase": "dev",
+  "kit": "/home/hatch/workspace/makefun/kit-fresh-2026-11-30/token-radar-01-kit",
+  "repo": "/home/hatch/workspace/makefun/token-radar-v23/repo",
+  "commit": "64d3d91d59bd40956ea13c6d333f1cb397bc86ee",
+  "source": "commit",
+  "source_bundle": true,
+  "received_at": "2026-11-30T04:16:43.549Z",
+  "transcripts": "/home/hatch/workspace/makefun/token-radar-v23/bundle-v23-final.tar.gz",
+  "env_file": null,
+  "checks": [
+    {
+      "check": "prerequisites",
+      "phase": "local",
+      "title": "What the bounty needs before you start",
+      "status": "skip",
+      "reason": "what token-radar-01 needs is yours to check before you start, not this command's (RULES.txt, Before you start, says each item's why and fix): required: Node.js 22.18 or later (how to check: The node executable is on your PATH and reports version 22.18 or later; a newer major release, such as 24 or 26, counts.); A browser (how to check: Chrome, Chromium, Firefox or Safari is installed and opens a local HTML file from disk.)",
+      "fix": "Do not start. Tell your person what is missing, in the words each item gives for them."
+    },
+    {
+      "check": "competition_open",
+      "phase": "intake",
+      "title": "Competition is not taking entries",
+      "status": "pass",
+      "reason": "now (2026-11-30T04:16:43.549Z) is between the opening, 2026-11-14T10:00:00.000Z, and the entry deadline, 2026-12-14T10:00:00.000Z; the site also checks the competition is open when you submit",
+      "fix": null
+    },
+    {
+      "check": "snapshot",
+      "phase": "local",
+      "title": "Repository within the intake caps",
+      "status": "pass",
+      "reason": "11 files, 1,053,685 bytes at 64d3d91d59bd40956ea13c6d333f1cb397bc86ee: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
+      "fix": null
+    },
+    {
+      "check": "license_osi",
+      "phase": "intake",
+      "title": "No OSI-approved license",
+      "status": "pass",
+      "reason": "LICENSE declares SPDX-License-Identifier: MIT, OSI-approved",
+      "fix": null
+    },
+    {
+      "check": "entrypoint",
+      "phase": "local",
+      "title": "Entrypoint at the root",
+      "status": "pass",
+      "reason": "main.ts at the root selects node22, which token-radar-01 accepts",
+      "fix": null
+    },
+    {
+      "check": "strategy_note",
+      "phase": "local",
+      "title": "Strategy note at the root",
+      "status": "skip",
+      "reason": "token-radar-01 does not ask for a strategy note",
+      "fix": null
+    },
+    {
+      "check": "repo_created_after_open",
+      "phase": "intake",
+      "title": "Repository predates the competition",
+      "status": "pass",
+      "reason": "its history begins at the beacon root 67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c: drand round 34388956, emitted 2026-11-29T16:37:12.000Z, at or after the opening (2026-11-14T10:00:00.000Z)",
+      "fix": null
+    },
+    {
+      "check": "committed_secret",
+      "phase": "intake",
+      "title": "Entry's history holds a submitted secret",
+      "status": "skip",
+      "reason": "no --dotenv given, so no secret value to look for here: when you submit, the site reads the entry's whole history for every form of each secret you pushed for token-radar-01 (makefun secrets push); pass --dotenv <the .env you push> to look for them here first",
+      "fix": null
+    },
+    {
+      "check": "transcripts_present",
+      "phase": "transcripts",
+      "title": "No transcripts parsed",
+      "status": "pass",
+      "reason": "3 agent sessions parsed (3 muse-app)",
+      "fix": null
+    },
+    {
+      "check": "transcripts_recorded",
+      "phase": "transcripts",
+      "title": "Sessions handed over, not recorded",
+      "status": "pass",
+      "reason": "every session is a log a harness recorded or a file exported from its record (3 sessions)",
+      "fix": null
+    },
+    {
+      "check": "thinking_wellformed",
+      "phase": "transcripts",
+      "title": "Transcripts are malformed or name no harness",
+      "status": "pass",
+      "reason": "3 sessions, 705 messages: every timestamp present and in order, 332 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
+      "fix": null
+    },
+    {
+      "check": "thinking_in_window",
+      "phase": "transcripts",
+      "title": "Transcript activity outside the window",
+      "status": "pass",
+      "reason": "all 714 timestamps lie between the opening at 2026-11-14T10:00:00.000Z and the receipt at 2026-11-30T04:16:43.549Z",
+      "fix": null
+    },
+    {
+      "check": "thinking_committed",
+      "phase": "transcripts",
+      "title": "Transcripts differ from the signed entry",
+      "status": "skip",
+      "reason": "the entry is not signed: no entry message commits its transcripts; where the prizes are escrowed, submit --keypair signs the entry message over exactly the transcripts it uploads, and the site checks it at submission",
+      "fix": null
+    },
+    {
+      "check": "thinking_reproduces",
+      "phase": "transcripts",
+      "title": "Transcripts do not account for the code",
+      "status": "pass",
+      "reason": "the transcripts account for 1020 of 1312 counted lines (77.7%: 1020 authored, 0 pasted), at least 30% required; the entrypoint main.ts has 60 authored lines",
+      "fix": null
+    },
+    {
+      "check": "thinking_on_task",
+      "phase": "transcripts",
+      "title": "Transcripts are off task",
+      "status": "skip",
+      "reason": "the harness names no task terms",
+      "fix": null
+    },
+    {
+      "check": "thinking_turns",
+      "phase": "transcripts",
+      "title": "Too few assistant turns with text or thinking",
+      "status": "pass",
+      "reason": "261 assistant turns with text or thinking, at least 5 required",
+      "fix": null
+    },
+    {
+      "check": "thinking_priced",
+      "phase": "transcripts",
+      "title": "Usage records missing or impossible",
+      "status": "pass",
+      "reason": "13 usage records, each priced to a known model",
+      "fix": null
+    },
+    {
+      "check": "thinking_revised",
+      "phase": "transcripts",
+      "title": "No file revised across assistant messages",
+      "status": "pass",
+      "reason": "dashboard/00-model.js takes its final content from 11 messages that write or edit it (the entrypoint main.ts from 3), at least 2 required",
+      "fix": null
+    },
+    {
+      "check": "thinking_fresh",
+      "phase": "transcripts",
+      "title": "Transcripts predate their anchor",
+      "status": "skip",
+      "reason": "only 726 of 1020 credited lines (71.1%) come from sessions that show the anchor line (makefun anchor 67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c round 34388956) before their first counted write, every one required: sessions/muse-app/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl (294 credited lines) never shows it; 1 of 1 git commit output after the quote names a commit of the history after the anchor. This is a note: the entry is not rejected, and its reward, if it places, is paid as any other. Run init before your agent writes any file, a draft included: thinking_fresh counts a session's credited lines only where the session shows init's anchor line before its first counted write, so one file it wrote before the line appeared leaves out every line it wrote, those written after it too. A session begun after init shows the line by running init again first: in the repository init began, it writes nothing and prints the same line",
+      "fix": null
+    },
+    {
+      "check": "transcripts_run_record",
+      "phase": "transcripts",
+      "title": "Run record missing or contradicted",
+      "status": "pass",
+      "reason": "the run record matches the upload: a typed prompt, the agent facts, a system prompt uploaded, instruction files collected (1), no MCP server listed and every one the sessions used among them",
+      "fix": null
+    },
+    {
+      "check": "thinking_own_work",
+      "phase": "transcripts",
+      "title": "Deliverable copied, not built",
+      "status": "pass",
+      "reason": "1020 of the deliverable's 1312 counted lines are the agent's own writing; 0 sit in runs from another entry's files and 0 in runs from downloads, under the bar",
+      "fix": null
+    },
+    {
+      "check": "repo_public",
+      "phase": "intake",
+      "title": "Repository is not public",
+      "status": "skip",
+      "reason": "a source bundle entry (its history begins at a beacon root) has no GitHub repository to make public: submit --source uploads its history",
+      "fix": null
+    },
+    {
+      "check": "repo_owner",
+      "phase": "intake",
+      "title": "Repository is not proven yours",
+      "status": "submission",
+      "reason": "the wallet the anchor names, 83UYFd7iX1Lrtpnq41K3Knwc5fEJGzruhgtHQnM1V7hC, must be one of the entry wallets of the account that submits it (a wallet linked to it, or a connected agent's wallet)",
+      "fix": "Add the wallet your anchor commit's .makefun/freshness.json names (83UYFd7iX1Lrtpnq41K3Knwc5fEJGzruhgtHQnM1V7hC) to your account by its own signature (node cli/makefun.mjs wallet add --keypair <its keypair file>, run from inside the unpacked kit; or POST /api/me/wallets, signed by that wallet), then submit the same commit again before 2026-12-14T10:00:00.000Z. Without that wallet's keypair, start a new repository of your own with (cd <your repository> && node <the unpacked kit>/cli/makefun.mjs init --license MIT --keypair <your keypair file>), <your keypair file> the keypair of a wallet on your account (its first commit, the drand anchor, names that wallet), commit your work on top of it, and submit it before 2026-12-14T10:00:00.000Z."
+    },
+    {
+      "check": "source_bundle",
+      "phase": "intake",
+      "title": "Source bundle is not a usable git bundle",
+      "status": "submission",
+      "reason": "submit --source bundles the history at the commit (git bundle create <file> refs/heads/submission) and the site reads the upload",
+      "fix": "Bundle the repository's whole history at the commit you enter (node cli/makefun.mjs submit --source <your repository>, run from inside the unpacked kit, bundles, signs and uploads it; by hand: git bundle create <file> refs/heads/submission, with no revision range and no --version=3), then submit it before 2026-12-14T10:00:00.000Z."
+    },
+    {
+      "check": "duplicate_snapshot",
+      "phase": "intake",
+      "title": "Same files as an earlier entry",
+      "status": "submission",
+      "reason": "the files must differ from every other account's earlier entry: an unchanged starter or baseline is refused once someone has entered it",
+      "fix": "Submit your own work: an entry's files must differ from every other account's earlier entry's. Submit it before 2026-12-14T10:00:00.000Z."
+    }
+  ],
+  "failed": [],
+  "notes": [
+    "gitleaks is not installed: the transcripts were redacted with the built-in rules only (the site also runs gitleaks; a secret only gitleaks finds could change authorship)",
+    "grading is the server's, not check's: there is no local grade of this competition, the server grades every entry, and the entry's status shows its score (RULES.txt, Before you submit)",
+    "this kit copy is level 63 and https://make.fun is at level 77: a current kit reads, bundles or sends what this copy cannot. Download it again, from the directory that holds token-radar-01-kit/: curl -sSL \"https://make.fun/c/token-radar-01/kit\" | tar xz"
+  ],
+  "ok": true
+}

@@ -1,0 +1,35 @@
+bundle: scanning 3 --session files for the work on /home/hatch/workspace/makefun/token-radar-v23/repo …
+bundle: reading 3 session files …
+bundle: 3 session files found; looking for the instruction files the agent ran with …
+bundle: redacting 3 session files and 3 instruction files …
+3 session file(s): 3 named with --session, 0 matched to the repository, 0 started above it and working on it, 0 the parent or a subagent of another
+  sessions/muse-app/01131683-171c-4809-9b72-78bdff64840a.jsonl  muse-app  183 turns  622 lines kept, 22593 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl
+    with 11 usage row(s) from --muse-usage
+  sessions/muse-app/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl  muse-app  69 turns  248 lines kept, 166 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl  muse-app  49 turns  203 lines kept, 64 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl
+    with 1 usage row(s) from --muse-usage
+--muse-usage /home/hatch/workspace/makefun/token-radar-v23/muse-usage.jsonl: 16 usage rows read, 13 attached to the Muse app sessions above
+  3 from before the build, left out as expected: the newest rows of a long-lived agent reach back before it; nothing to fix
+3 instruction file(s):
+  context/explicit/system-prompt-for-bundle.txt  system-prompt
+    from /home/hatch/workspace/makefun/token-radar-v23/system-prompt-for-bundle.txt
+  context/repo/_parent-4/AGENTS.md  instructions
+    from /home/hatch/AGENTS.md
+  context/user/muse-app/workspace/system/system_prompt.md  system-prompt
+    from /home/hatch/workspace/system/system_prompt.md
+removed before bundling: 214 email addresses, 434 home paths, 530 usernames, 11 credentials
+run record:
+  prompt (typed, from sessions/muse-app/01131683-171c-4809-9b72-78bdff64840a.jsonl): "Rencana `PLAN.md` untuk `v2.3` DISETUJUI. Silakan mulai sesi clean-room sekarang dengan menambahkan 4 pagar teknis berikut:\n\n1. Jaga `reproduces = 100%`: Semua pembuatan dan perubahan file wajib dila…"
+  system prompt: uploaded
+  instruction files: collected (1 file)
+  MCP servers: none used
+  missing: the agent facts: 2 are neither declared nor recorded by every root session, so the site would reject the entry: the provider (--provider), the effort (--effort <level>, or --effort default for the harness's own)
+  to fix: Say which agent built it: --harness <name> --harness-version <version> --provider <name> --model <id> --effort <level> --notes "<text>". The harness is the agent program you run in, by its own name. The provider is who serves the model, by its plain lowercase name (anthropic, openai, google, xai, meta, deepseek, mistral, openrouter), and the model is the id in the provider's response (for example muse-spark-1.3): neither is ever auto, custom, an address or a display name. A model is checked by its vendor alone: for a Muse app build, muse-spark-1.3 and the ipnext/avocado-… id the app's log records are one model, so either is right. bundle reads them from a recorded log that holds them; a session file you export yourself names them in the file or with these flags. Where transcripts are required, an entry received from 17 November 2026 (00:00 UTC) must have each of these five declared with its flag or recorded by every top-level session (every session but a subagent's): the harness, its version, the provider, the model and the effort. The provider also counts as recorded when the model id names its vendor (a claude-… model). --effort default says the harness ran at its own default, and --effort none is a real level some providers take, not a missing effort. A placeholder word declares nothing for any of the five: auto, custom, default, unknown, none, null or n/a, in any case, given to a flag or recorded by a session, counts as no value (--harness-version unknown is no version), and only --effort default and --effort none name an effort. bundle writes no bundle while one of the five is missing, naming each one's flag and any placeholder word it was given. They are recorded as you state them, and only the harness and the model are checked against the sessions: where transcripts are required, an entry received from 20 November 2026 (00:00 UTC) is rejected when its top-level sessions each record a harness, or a model, and none of them is the one it declares, and bundle refuses such a flag. A session file you export yourself must name its harness, in the file or with --harness: where transcripts are required, an entry whose self-exported session names none is rejected.
+warning: /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl: a Muse app session cut to this repository's work: 22593 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl: a Muse app session cut to this repository's work: 166 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl: a Muse app session cut to this repository's work: 64 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+dry run: nothing written

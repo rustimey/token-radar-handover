@@ -1,0 +1,34 @@
+bundle: scanning 3 --session files for the work on /home/hatch/workspace/makefun/token-radar-v23/repo …
+bundle: reading 3 session files …
+bundle: 3 session files found; looking for the instruction files the agent ran with …
+bundle: redacting 3 session files and 3 instruction files …
+bundle: packing 7 files into /home/hatch/workspace/makefun/token-radar-v23/bundle-v23-final.tar.gz …
+3 session file(s): 3 named with --session, 0 matched to the repository, 0 started above it and working on it, 0 the parent or a subagent of another
+  sessions/muse-app/01131683-171c-4809-9b72-78bdff64840a.jsonl  muse-app  185 turns  628 lines kept, 22593 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl
+    with 11 usage row(s) from --muse-usage
+  sessions/muse-app/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl  muse-app  69 turns  248 lines kept, 166 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl  muse-app  49 turns  203 lines kept, 64 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl
+    with 1 usage row(s) from --muse-usage
+--muse-usage /home/hatch/workspace/makefun/token-radar-v23/muse-usage.jsonl: 16 usage rows read, 13 attached to the Muse app sessions above
+  3 from before the build, left out as expected: the newest rows of a long-lived agent reach back before it; nothing to fix
+3 instruction file(s):
+  context/explicit/system-prompt-for-bundle.txt  system-prompt
+    from /home/hatch/workspace/makefun/token-radar-v23/system-prompt-for-bundle.txt
+  context/repo/_parent-4/AGENTS.md  instructions
+    from /home/hatch/AGENTS.md
+  context/user/muse-app/workspace/system/system_prompt.md  system-prompt
+    from /home/hatch/workspace/system/system_prompt.md
+removed before bundling: 214 email addresses, 463 home paths, 530 usernames, 11 credentials
+run record:
+  prompt (typed, from sessions/muse-app/01131683-171c-4809-9b72-78bdff64840a.jsonl): "Rencana `PLAN.md` untuk `v2.3` DISETUJUI. Silakan mulai sesi clean-room sekarang dengan menambahkan 4 pagar teknis berikut:\n\n1. Jaga `reproduces = 100%`: Semua pembuatan dan perubahan file wajib dila…"
+  system prompt: uploaded
+  instruction files: collected (1 file)
+  MCP servers: none used
+warning: /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl: a Muse app session cut to this repository's work: 22593 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl: a Muse app session cut to this repository's work: 166 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl: a Muse app session cut to this repository's work: 64 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+wrote /home/hatch/workspace/makefun/token-radar-v23/bundle-v23-final.tar.gz (1369553 bytes, sha256 ce9fb68c604d3018fae51504a59b1768c3cce41c16c950a9b70160cdd2577d7a)
