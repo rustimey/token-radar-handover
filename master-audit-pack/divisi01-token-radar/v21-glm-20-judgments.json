@@ -1,0 +1,700 @@
+{
+ "submission_id": "01a1e8b6-4451-7366-9960-89a636c023ab",
+ "entry": "Token Radar v2.1 \"Launch Radar\" (commit 1a6e00b9cd6f319069c52875586b2dce509858c0)",
+ "model": "z-ai/glm-5.3-flash",
+ "artifact_file": "dossier.json",
+ "artifact_sha256": "e5abae2584ab125ab2e55f7b72130e67c8c4533de33403a325de8d17677b9265",
+ "win_rate_micro": 948037,
+ "se_micro": 9076,
+ "interval_low_micro": 933107,
+ "interval_high_micro": 962967,
+ "level": "0.900000000",
+ "wins": 20,
+ "draws": 0,
+ "losses": 0,
+ "matches": [
+  {
+   "stage": "provisional",
+   "round": 0,
+   "opponent": {
+    "kind": "anchor",
+    "artifact_sha256": "2ce0e681b41f9af72691fcd0928addc3b177734602939c1255d3bb86cc944ef3",
+    "anchor_files": [
+     "1-weak.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 19,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 5,
+     "reason": "Criterion 1: A prices 204 pre-token protocols from a fitted curve, with screenshots matching the code (buildBoard, fitComps); B's board is dominated by bridges, canonical bridges and liquid staking — Binance staked ETH, WBTC, Coinbase Bridge — which are wrapped/bridged value, not launch candidates, and its own code admits 'no model and no farm detail'. Criterion 2: A derives value from TVL, growth and age via OLS with damping chosen by blind test (selectConfig) and separates traded from pre-token via screenReason; B's implied value has no stated derivation. Criterion 3: A gives day-by-day 42-d",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1: A covers the watchlist and its screenshots match its code, but its own comment admits 'no model and no farm detail'; values come pre-baked in window.RADAR. B keeps the watchlist (40/40), prices 204 pre-token protocols, and screenshots match code since one model file feeds both page and board. Criterion 2 decides it: A has no model at all; B fits log10(mcap) on TVL, 7d change and age via fitComps over the snapshot's 125 traded protocols, blind-tested in crossValidate, with screenReason separating already-trading products. Criterion 3: A offers no farm steps, only a dialog with name",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "provisional",
+   "round": 0,
+   "opponent": {
+    "kind": "anchor",
+    "artifact_sha256": "7ab223fad9010170ba7e065d50e9ec93f144d28908ab6428209aaf7df2bb3c0e",
+    "anchor_files": [
+     "3-mid.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both radars work: each covers the watchlist (A: 104/104, B: 40/40 with 204 priced rows), ranks pre-token protocols, and screenshots match the code. They differ first on the value model. A applies a fixed formula, 'TVL x 0.25 x growth x maturity', with constants set by hand; worse, its top pre-token ranks are Binance staked ETH, WBTC and Coinbase Bridge — wrapped value that already trades, barely separated from tokens still to come. B fits log10(mcap) off the snapshot's own 125 traded protocols in fitComps, blind-tests the fit (crossValidate, selectConfig damping), prints intervals, and screens",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work and cover the watchlist, so the first real split is the value model. A's model (fitComps, crossValidate, selectConfig) fits a log-linear comps curve on the snapshot's own traded protocols, blind-tests it five-fold, shrinks family shifts and prints error bands - implied value genuinely derives from TVL, 7d growth and age. B's model is a fixed formula, implied = TVL x 0.25 x growth x maturity, with hardcoded multipliers; the result ranks Binance staked ETH, Coinbase Bridge, WBTC and Binance Bitcoin as its top launch candidates - wrapped and bridged value, not pre-token protocols",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "provisional",
+   "round": 0,
+   "opponent": {
+    "kind": "anchor",
+    "artifact_sha256": "ad95b1fcdd66643e75b3d8b53548f6ec51b6142dd4991aab3926ab547dabd93a",
+    "anchor_files": [
+     "4-strong.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1 is a near tie: both boards cover the whole watchlist (A 104/104, B 40/40), rank pre-token protocols, and screenshots match code. Criterion 2 decides: A's implied value is TVL x 0.25 x growth x maturity with hand-picked constants in impliedOf, while B fits log10(mcap) on the snapshot's own 125 traded protocols via fitComps, blind-tested in crossValidate (x3.65 median error, 78% band coverage), with intervals and screened separation of already-trading products. Criterion 3 also favors B: day-by-day 42-day plans with per-chain gas from GAS_USD and net-per-$1000, versus A's generic six",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work and cover their watchlists (A: 40/40, B: 104/104), so the first real split is the value model. A fits a comps curve on 1,225 traded protocols (fitComps: log10 mcap on TVL, 7d change, age, family shifts), blind-tests itself (x3.65 err, 78% coverage) and caps growth at ±0.3 dex. B's model is a hardcoded slogan: implied = TVL x 0.25 x growth x maturity, with fixed constants — its top 'signals' are WBTC and Binance staked ETH, wrapped assets a launch radar should screen, as A's screenReason does. A's farm plans also dominate: per-chain gas tables, sized positions, day-by-day 42-da",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "provisional",
+   "round": 0,
+   "opponent": {
+    "kind": "anchor",
+    "artifact_sha256": "dc210d45d00b021f1c88093dad9ffbd3e34b8a8638ab6f76b0757b248feab693",
+    "anchor_files": [
+     "2-plain.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both cover the watchlist and agree with their code, so criterion 1 ties. Criterion 2 decides: A prices pre-token protocols with a comps curve fitted on the snapshot's own traded set (fitComps, crossValidate, blind-tested with printed error), yielding intervals and a real ranking. B uses a fixed base multiple times growth and maturity factors (impliedOf), which is transparent but flat - and it leaves wrapped and staked assets like Binance staked ETH, WBTC and Coinbase Bridge ranked as the top launch candidates, which defeats the radar's purpose; A screens those out with stated reasons in screen",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1: both boards are live and self-consistent. A covers its watchlist 104/104 plus 160 early rows, and impliedOf recomputes each row to check board.json. B prices 204 of 342 no-token protocols and keeps all 40 watchlist members, screening the rest with stated reasons. Near even, A's floor discipline edges slightly. Criterion 2 decides: A's implied value is TVL times hand-set constants (base_multiple, growth_weight, maturity_range) - snapshot figures, but arbitrary dials. B fits log10(mcap) over TVL, growth and age on the snapshot's 125 traded protocols via ols, adds shrunk family shift",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 1,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1 is a tie: both boards work and cover their watchlist (A 104/104 with a meter, B 40/40, watchlist members never screened), and screenshots match code. Criterion 2 decides: A prices with a fixed hand-set formula (impliedOf: TVL x 0.25 x growth x maturity), and its top ranks are staked/bridged products like Binance staked ETH and Coinbase Bridge. B fits a log-linear comps curve on the snapshot's own 125 traded protocols, blind-tests it (x3.65 median error, 78% coverage printed on the board), attaches intervals, and screens wrapped/staked/exchange names with stated reasons. Criterion 3",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both radars cover the watchlist and rank pre-token protocols, so criterion 1 is close, though A's 138 screens-out with stated reasons make its board the sharper radar while B's top signals are bridges and staked ETH (Coinbase Bridge, WBTC) - poor launch candidates. Criterion 2 decides: A fits a regression on the snapshot's own traded protocols (log TVL, growth damped by an inner blind test, age, family shifts) and proves it with a 5-fold cross-validation printed on the board; B's impliedOf is a flat TVL x 0.25 x growth x maturity heuristic. Criterion 3 also favors A: per-protocol 42-day schedu",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 2,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work: A prices 204 pre-token protocols with the 40/40 watchlist kept, B covers 104/104 watchlist slugs plus 160 below-floor rows. They first diverge on the value model. A fits a least-squares curve on the traded set (fitComps), shrinks family intercepts, damps growth via an inner blind test in selectConfig, and prints a five-fold cross-validated proof (x3.65 error, 78% coverage vs 1.91 naive) - all from the snapshot's own figures. B hardcodes a formula (TVL x 0.25 x growth x maturity) with fixed base_multiple constants and a sandbox. Worse, B's top candidates are Binance staked ETH",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both boards work: A covers 104/104 watchlist protocols (264 rows shown, code and screens agree); B keeps its 40/40 watchlist and prices 204 protocols, screening 138 with stated reasons. They diverge on criterion 2. A prices with a fixed multiplier (impliedOf: TVL x 0.25 x growth x maturity). B fits a log-linear curve on the snapshot's 125 traded protocols in fitComps, picks growth damping by inner blind test (selectConfig), grades itself in crossValidate (x3.65 median error, 78% coverage), and gives residual bands and risk scores. Criterion 3: A's farmSteps are six generic steps with rough cos",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 3,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1 decides: A's radar screens out bridges, liquid staking and wrapped products with stated reasons (screenReason, SCREEN_CATS), so its top ranks are genuine launch candidates (Steakhouse, Sentora, Veda) that match its detail view. B's board tops with Binance staked ETH, WBTC, Coinbase Bridge and Binance Bitcoin - pre-token per the snapshot but never token launches - and its filtered screenshot's ladder ($94.3M Steakhouse) disagrees with the board's $545.8M. Criterion 2: A fits log10(mcap) on 125 traded protocols with blind-tested, re-selected damping (fitComps, selectConfig, crossVali",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both radars work: A covers 104/104 watchlist slugs with code-matched figures; B prices 204 pre-token protocols, keeps all 40 watchlist members, and states reasons for the 138 screened out. They first differ on the value model: A's impliedOf is a fixed 'TVL x 0.25 x growth x maturity' with hardcoded constants, while B fits log10(mcap) on the snapshot's own 125 traded protocols in fitComps, with blind-tested damping (selectConfig) and residual bands — the fitted x3.65/33%/78% proof matches the screenshots. B's farmPlan also beats A's farmSteps: day-by-day 42-day schedule, per-chain gas, position",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 4,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1: both cover their watchlist (A: 40/40, B: 104/104) and screenshots match code. Criterion 2 decides: A fits a least-squares comps curve on the snapshot's traded set (fitComps, crossValidate blind test), prices with intervals, and screens out wrapped/staked/bridged products via screenReason with stated causes. B uses one fixed formula, implied = TVL x 0.25 x growth x maturity, and its top five 'signals' are Binance staked ETH, Coinbase Bridge, WBTC, Binance Bitcoin, USDT0 — products whose tokens already trade or exist, exactly what a radar must separate out. A's farm plans are also m",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both are working radars: A covers 104/104 watchlist slugs and B keeps all 40 watchlist protocols, both rank pre-token rows and screenshots match code. They first differ on the value model: A prices every row with a fixed formula, implied = TVL × 0.25 × growth × maturity, constants set by hand in impliedOf; B fits a comps curve on the snapshot's own 125 traded protocols in fitComps, blind-tests it (x3.65 vs naive, 78% coverage), shrinks the growth term, and prints an interval per row — the implied value genuinely follows from the snapshot's figures. Farm plans differ just as much: A gives six g",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 5,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 18,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work and cover their watchlists (A: 40/40, B: 104/104) with screenshots matching the code. They diverge at criterion 2. A's model is fitted on the snapshot's own traded set — log10(mcap) on TVL, 7d change and age, with family shifts, blind-tested in crossValidate and selectConfig — and screenReason explicitly screens out bridges, wrapped/staked products and exchange issues, with the reason shown. B prices everything as TVL x 0.25 x growth x maturity, so implied value sits below TVL for almost everything, and its top ranks are Binance staked ETH, Coinbase Bridge, WBTC and USDT0 — wr",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both radars work and match their code, but A's board crowns WBTC, Binance staked ETH and Coinbase Bridge as top pre-token launches—wrapped assets whose tokens already trade. B screens exactly these out with stated reasons while keeping the whole watchlist. Criterion 2 decides: A's implied value is a fixed formula (TVL x 0.25 x growth x maturity), while B fits a comps curve on the snapshot's 125 traded protocols, blind-tested cross-validated with coverage and residual bands. B's farm plans also dominate: day-by-day 42-day schedules, per-chain gas tables, position sizing from conviction, risk an",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 6,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1: both cover the watchlist (A 104/104, B keeps watchlist 40/40) and screenshots match code. Criterion 2 is where they split wide: A's implied value is a fixed heuristic, 'TVL x 0.25 x growth x maturity', with hand-picked constants; B fits a log-linear comps curve on the snapshot's own 125 traded protocols (fitComps), shrinks growth by blind test (selectConfig), publishes residual bands, and screens out already-trading bridge/staked products with stated reasons. Criterion 3 also favors B: day-by-day 42-day plans with per-chain gas, position sizing and net-per-$1,000 versus A's generi",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both boards cover their watchlist (A: 40/40; B: 104/104) with data behind every screen. The decisive gap is the value model: A fits log10(mcap) off the snapshot's 125 traded protocols via ols(), blind-tests it in crossValidate(), and screens out wrapped/staked/bridge products in screenReason(). B's model is impliedOf(): TVL x a hardcoded 0.25 multiple x clamped growth x maturity, and its board's top signals are Binance staked ETH, WBTC, Coinbase Bridge - products whose value already trades, ranked as launch candidates, which fails the traded-vs-to-come separation. A's farm plans are also more ",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 7,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 18,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both cover their watchlist fully (104/104 vs 40/40) with ranked, data-backed boards that match their code. The first real gap is the model: B fits log-mcap to TVL, 7d change and age on the snapshot's own traded protocols, blind-tested with error and 90% bands printed on the board, and screens already-trading wrapped assets with stated reasons; A multiplies hand-set constants (TVL × 0.25 × growth × maturity) and crowns WBTC-like wrapped assets. B's farm plans also size each position in dollars with a chain gas table and day-by-day schedule, versus A's generic tiers. A is a hair better as a page",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1: both boards load with real data and the screenshots match their code, so it's even. Criterion 2 decides: Entry A fits log10(mcap) on TVL, 7d change and age over the snapshot's 125 traded protocols, blind-tests itself (crossValidate), picks damping via selectConfig, prints intervals, and screens out wrapped/staked/bridged products with reasons in screenReason. Entry B prices with a fixed TVL x 0.25 x growth x maturity multiplier and its top ranks are Binance staked ETH, WBTC, Coinbase Bridge — already-trading derivatives a radar should exclude. A also gives day-by-day farm plans wi",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 8,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 18,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1: both boards cover their watchlist (A 40/40 with 204 priced; B 104/104 plus 160 below-floor rows). First real divergence is criterion 2. A derives implied value from the snapshot itself: fitComps fits log10(mcap)=a+b*log10(TVL)+c*change+d*log10(age) on the traded set, crossValidate blind-tests it, and screenReason separates wrapped/staked/bridge/exchange products with stated reasons. B uses one hardcoded formula, impliedOf = TVL x 0.25 x growth x maturity with fixed constants, and its top signals are 'Binance staked ETH' and 'Coinbase Bridge' priced at $1.77B - wrapped products who",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work and cover their watchlist fully with code behind every screen. The first real difference is the value model: A prices with a hardcoded heuristic, implied = TVL x 0.25 x growth x maturity, its 0.25 multiple a fixed constant; B fits log10(mcap) on the snapshot's own 125 traded protocols via fitComps/ols, blind-tests five folds in crossValidate, and selects damping by inner CV in selectConfig - implied value genuinely follows from the snapshot's figures. Farm plans: A gives six generic steps with cost/time; B gives day-by-day 42-day schedules, per-chain gas tables, position sizin",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 9,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 18,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both boards work and match their code, but the value models differ sharply. A applies a fixed formula (TVL x 0.25 x growth x maturity) whose multipliers are constants; it also crowns WBTC and Binance staked ETH - wrapped/staked value that already trades - as top pre-token picks. B fits a least-squares comps curve on the snapshot's own 125 traded protocols (log TVL, damped 7d growth, log age, shrunk family intercepts), blind-tested with five-fold cross-validation and printed error stats, and screens out wrapped/staked/bridge products with stated reasons while always keeping the watchlist. B's f",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both cover their watchlist and rank pre-token protocols, so criterion 1 is near-even. The first real difference is the value model. A fits a least-squares comps curve on the snapshot's own traded protocols (fitComps), blind-tests it (crossValidate), and prints interval bands; it screens out bridges, staked/wrapped and exchange products with stated reasons (screenReason). B uses a fixed multiplier formula (impliedOf = TVL x base x growth x maturity) and, critically, its top signals are Binance staked ETH, Coinbase Bridge, WBTC, Binance Bitcoin - assets whose token already trades as a wrapped/re",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 10,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both are working radars with data-backed boards and code matching the screenshots. The value model decides: A fits a regression on the snapshot's own 125 traded protocols (fitComps), blind-tests it, sets growth damping by inner cross-validation (selectConfig), and prints intervals — while screening out wrapped/staked/bridged products whose tokens already trade. B's implied = TVL x 0.25 x growth x maturity uses hand-picked constants, and its top 'pre-token' picks are Binance staked ETH and WBTC — liquid-staking and bridge products, poor launch candidates. A's farm plans are also deeper (42-day ",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both boards work and match their code, so the first real split is the value model. A prices with fixed constants: implied = TVL x 0.25 x growth x maturity, a hardcoded recipe that also ranks WBTC, Binance Staked ETH and Coinbase Bridge as top pre-token candidates. B fits a least-squares comps curve on the snapshot's 125 traded protocols, dampens the growth coefficient via an inner blind test (selectConfig), caps it at 0.3 dex, prints 5-fold cross-validated proof (x3.65 median error, 78% band coverage), and screens wrapped/staked/bridge products so only genuine pre-token launches rank. B's farm",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 11,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 18,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1: both cover the watchlist (A: 40/40 kept; B: 104/104), but B's top signals — Binance staked ETH, Coinbase Bridge, WBTC — are wrapped/bridged products any sensible launch radar screens out; A screens them with stated reasons in screenReason(). Criterion 2 decides decisively: A fits log10(mcap) on the snapshot's 125 traded protocols via fitComps (TVL, 7d change, age, family shifts), shrinks growth by selectConfig, and proves it with crossValidate — x3.65 error vs baseline, printed on the board. B's impliedOf is fixed constants: TVL x 0.25 x growth x maturity, not fitted to anything. ",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both are working radars with full watchlist coverage and code that matches the screens. They first split on the value model: A prices with a fixed heuristic, implied = TVL x 0.25 x growth x maturity, its 0.25 base multiple a hand-set constant. B fits log10(mcap) on TVL, growth and age across the snapshot's own 125 traded protocols via fitComps/ols, with family intercepts, prediction bands, and a 5-fold blind cross-validation (x3.65 median error, 33% within 2x, 78% coverage) printed as proof. That is far more faithful to 'implied value follows from the snapshot's own figures'. B also wins farm ",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 12,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Both radars work and cover their watchlist with code behind every screen, so criterion 1 ties. Criterion 2 decides: A's implied value is a hand formula, 'TVL x 0.25 x growth x maturity' with fixed weights, and its top ranks are bridges and wrapped assets like WBTC and Coinbase Bridge shown as pre-token. B fits log(mcap) on the snapshot's own 125 traded protocols in fitComps, blind-tests it in crossValidate (x3.65, 78% coverage), bands every price, and screenReason separates bridges, staking wrappers and exchange products with stated reasons. Criterion 3 also favors B: day-by-day 42-day plans w",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1 decides. A's board prices 204 pre-token protocols off a fitted curve, states its implied value, and the screenshots match the code (buildBoard, screenReason). B covers the watchlist but its top signals are Binance staked ETH, WBTC and Coinbase Bridge - wrapped/bridged value masquerading as launch candidates - so its ranking misfires. Criterion 2: A fits log-mcap on TVL, 7d change and age with blind-tested damping and explicit screens for wrapped/staked/bridge products; B's implied = TVL x 0.25 x growth x maturity is data-driven but crude and lets those through. Criterion 3: A gives",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 13,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 17,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both work: A covers 104/104 watchlist with 264 rows, code and screenshots agree; B scans 758, prices 204, keeps all 40 watchlist names and states why it screens the rest. They split first on the value model. A's implied value is a fixed formula (TVL x 0.25 x growth x maturity) with a sandbox; B fits a log-linear comps curve on the snapshot's own 125 traded protocols, with family shifts, percentile bands, and a printed blind test (x3.65 median error, 78% coverage) grading the whole procedure - value derived from the snapshot, not constants. B's farm plans also run deeper: day-by-day 42-day sche",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 4,
+     "reason": "Criterion 1-2 decide it. A screens wrapped/staked/bridged/exchange products with stated reasons in screenReason, then ranks genuine pre-token protocols by a least-squares comps fit on the snapshot's own traded set (TVL, 7d growth, age), blind-tested five-fold with intervals. B's board puts 'Binance staked ETH', 'Coinbase Bridge', 'WBTC' and 'USDT0' at ranks 1-5 as 'no token' launch candidates - assets whose value already trades - so its implied = TVL x 0.25 x growth x maturity model ranks the wrong protocols at the top, failing the pre-token separation. A also wins farm plans: day-by-day 42-da",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 14,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1: both are working radars — A covers 104/104 watchlist slugs, B keeps all 40 watchlist protocols, and both boards' screenshots match their code. Criterion 2 decides: A's value is implied = TVL x 0.25 x growth x maturity, a fixed formula with hand-picked constants, while B fits a least-squares comps curve on the snapshot's own 125 traded protocols, blind-tests it five-fold (x3.65 median error, 78% band coverage printed), shrinks the growth term, and prices with residual bands. B derives value from the snapshot; A asserts it. Criterion 3: B's day-by-day 42-day plan with per-step gas, ",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both are working radars: A covers 40/40 watchlist, prices 204 with screened reasons, screenshots matching code; B covers 104/104 plus 160 below the floor with a live/pre-token split. The difference is the value model. A fits least squares on the snapshot's own 125 traded protocols (fitComps), blind-tests itself via crossValidate with printed error and bands, and derives risk and position sizing from TVL, growth and age. B's model is a fixed formula, implied = TVL x 0.25 x growth x maturity, with hardcoded coefficients and generic $50-$250 capital steps. A's farm plans are day-by-day with gas t",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 15,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "a33eaf8d07e98ab323ffc38228dcaad4ee4d67f3e0ceb92ee2d749983347ece3",
+    "anchor_files": [],
+    "rung_files": [
+     "r3.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both boards work and cover the watchlist (A: 40/40 shown of 342 pre-token; B: 104/104, 264 rows). The first real difference is the value model. A fits a comps curve on the snapshot's traded protocols (fitComps), blind-tests it (crossValidate, selectConfig), states error bands, and screens out products whose token effectively exists via screenReason — bridges, wrapped/staked names, exchange products, each with a stated reason. B's implied = TVL x 0.25 x growth x maturity is a fair snapshot-derived formula and it has a live-token tab, but its top-ranked 'pre-token' launches are Binance staked ET",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Both cover the watchlist (A 104/104, B 40/40 kept) with data-backed boards. They first differ on the value model: A uses a fixed multiplier (TVL x 0.25 x growth x maturity), while B fits a regression on the snapshot's own traded protocols, blind-tests it, prints intervals, and screens wrapped/staked products. B also wins farm plans decisively: day-by-day 42-day schedules with per-chain gas tables, position sizing, and net cost per $1,000, versus A's generic category steps. A edges layout polish and page extras, but not nearly enough. B wins clearly.",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  },
+  {
+   "stage": "adaptive",
+   "round": 16,
+   "opponent": {
+    "kind": "rung",
+    "artifact_sha256": "6565856202f2cc7b24b4e2946b13ad4c1d6edf03f6764af98e6b4cc892798c0c",
+    "anchor_files": [],
+    "rung_files": [
+     "r2.json"
+    ],
+    "entries": [],
+    "artifact": null
+   },
+   "points": 16,
+   "result": "win",
+   "calls": [
+    {
+     "first": "entry",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1: both boards work — A covers watchlist 40/40 with 204 priced rows and screens-out reasons; B covers 104/104 with a pre-token/live-token split; screenshots match code in both. Criterion 2 decides: A's model is fitted by least squares on the snapshot's 125 traded protocols (fitComps), blind-tested via crossValidate with stated error 3.65x, intervals, family shifts and blind-selected growth damping — value genuinely derived from snapshot figures. B's implied value is the fixed heuristic implied = TVL x 0.25 x growth x maturity, with base_multiple 0.25 hardcoded; its top signals are st",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    },
+    {
+     "first": "opponent",
+     "verdict": "entry",
+     "margin": 3,
+     "reason": "Criterion 1: both boards work, match their code, and cover the watchlist (A 104/104, B 40/40 kept with reasons for every screened row), so no decisive gap. Criterion 2 decides: A prices with a fixed formula, implied = TVL x 0.25 x growth x maturity, where 0.25 is a hardcoded constant and its top names (Binance staked ETH, WBTC, bridges) are wrapped value that already trades. B fits log10(mcap) by least squares on the snapshot's own 125 traded protocols, with family shifts, residual bands, and a 5-fold blind test in crossValidate proving x3.65 error and 78% coverage - value derived from the sna",
+     "invalid": null,
+     "model": "z-ai/glm-5.3-flash"
+    }
+   ]
+  }
+ ],
+ "finalist": false,
+ "provisional": true,
+ "heat_sha256": "6efac00d76b9d03b3c0ae068bbe311833108dd46f2e11df3f8d5b229b561f8f1",
+ "heat_stage": "provisional",
+ "heat_verdict": "v2",
+ "invalid_calls": 0,
+ "source_note": "Verbatim extraction from judge-raw-full.json (the archived raw server judge record for this submission). Match objects below are carried over field-for-field. The server record itself cuts each call reason at 600 characters (observed reason lengths 555-600 chars); nothing has been paraphrased, completed or summarised. The source carries no separate numeric per-criterion score: each call's reason text addresses the criteria in prose, and match-level points/result are preserved as recorded."
+}

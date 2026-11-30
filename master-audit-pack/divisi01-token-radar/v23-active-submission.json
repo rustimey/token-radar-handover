@@ -1,0 +1,212 @@
+{
+ "submission": {
+  "id": "01a22ac1-3edb-7402-9c23-d31f1aa4947b",
+  "title": "Launch Radar",
+  "status": "finished",
+  "visibility": "public",
+  "house": false,
+  "baseline": false,
+  "via": "api",
+  "owner": {
+   "handle": "tommypattrik",
+   "display_name": "Tommy Patrick",
+   "image": null
+  },
+  "competition": {
+   "slug": "token-radar-01",
+   "title": "Build the best token launch radar",
+   "status": "open",
+   "visibility": "public",
+   "deadline": "2026-12-14T10:00:00.000Z",
+   "automated": true
+  },
+  "repo_url": "",
+  "commit_sha": "",
+  "source_withheld": true,
+  "clone_url": "",
+  "served_by": null,
+  "origin_url": null,
+  "entry_message": null,
+  "entry_signature": null,
+  "license_spdx": null,
+  "repo_created_at": null,
+  "created_at": "2026-11-30T04:40:37.334Z",
+  "updated_at": "2026-11-30T04:42:20.068Z",
+  "error": null,
+  "receipt": {
+   "id": "01a22ac1-3edb-7402-9c23-d31f1aa4947b",
+   "server_time": "2026-11-30T04:40:37.334Z",
+   "repo": "",
+   "commit": "",
+   "snapshot_sha256": "",
+   "bundle_sha256": "",
+   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549"
+  },
+  "snapshot": {
+   "sha256": null,
+   "bundle_sha256": null,
+   "files": null,
+   "bytes": null
+  },
+  "access": {
+   "snapshot": false,
+   "tree": false,
+   "blame": false,
+   "transcripts": false,
+   "action_log": false,
+   "closed": "before_deadline",
+   "opens_at": "2026-12-14T10:00:00.000Z"
+  },
+  "scores": [
+   {
+    "phase": "dev",
+    "title": "Development",
+    "run_id": "01a22ac2-d009-7566-937e-1759f1685e76",
+    "status": "finished",
+    "scores_visible": true,
+    "placements_held": true,
+    "reproduced": false,
+    "reproduced_by": [],
+    "performance": {
+     "kind": "program/v1",
+     "scores": {
+      "valid": 1
+     },
+     "passed": true,
+     "judge": {
+      "win_rate_micro": 945458,
+      "se_micro": 9340,
+      "interval_low_micro": 930094,
+      "interval_high_micro": 960822,
+      "wins": 20,
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "finalist": false,
+      "provisional": true,
+      "artifact_sha256": "160c834b284f617207d118b284f2292bb94a5093ee8c8bc0f49ebd6421530ce2",
+      "artifact_bytes": 1430897
+     }
+    },
+    "judge": {
+     "artifact_file": "dossier.json",
+     "media": "image",
+     "artifact": {
+      "media": "image",
+      "url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1",
+      "preview_url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&size=thumb",
+      "sha256": "160c834b284f617207d118b284f2292bb94a5093ee8c8bc0f49ebd6421530ce2",
+      "images": [
+       {
+        "url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1",
+        "preview_url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&size=thumb"
+       },
+       {
+        "url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&image=1",
+        "preview_url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&image=1&size=thumb"
+       },
+       {
+        "url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&image=2",
+        "preview_url": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/artifact.webp?phase=dev&v=160c834b284f6172v1&image=2&size=thumb"
+       }
+      ]
+     },
+     "artifact_sha256": "160c834b284f617207d118b284f2292bb94a5093ee8c8bc0f49ebd6421530ce2",
+     "win_rate_micro": 945458,
+     "se_micro": 9340,
+     "interval_low_micro": 930094,
+     "interval_high_micro": 960822,
+     "level": "0.900000000",
+     "wins": 20,
+     "draws": 0,
+     "losses": 0,
+     "matches": 20,
+     "finalist": false,
+     "provisional": true,
+     "heat": null,
+     "heat_closed": "before_deadline"
+    },
+    "constraints": null,
+    "cost_sensitivity": null,
+    "eligibility": {
+     "ranked": true,
+     "prize_eligible": true,
+     "efficiency_eligible": false,
+     "reasons": [
+      "partial_usage_lines"
+     ]
+    },
+    "flags": []
+   }
+  ],
+  "reproduced": false,
+  "runs": [
+   {
+    "id": "01a22ac2-d009-7566-937e-1759f1685e76",
+    "kind": "grade",
+    "phase": "dev",
+    "attempt": 1,
+    "status": "finished",
+    "image_digest": "sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+    "dataset_sha256": "d8df5150a90088a96f4536412db76dd02e023329626f894f96f53ac3dadc5fd4",
+    "harness_version": "harness@f8a952cf7819741b86cf9e7123978a1e70ff8f2f47ad72be1fb88d6693aa46d6 node v26.13.1",
+    "scorer_version": "scorer@7ca463b88229ab4df24e36e851c6eb62b68f1214bc6f8d661e4d98c745a3d4a8 program@09a3c69e80790f73fe3f77b15788aeefd7975f9237e2051a9ef3603de3d55da2 image@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d",
+    "seed": "2824488242106085696",
+    "fail_key": null,
+    "action_log_sha256": "222eebf1c31a50d34b549d2946c7ba2bb4ef12a505dd046a6e8c456ad101ef8a",
+    "result_sha256": "a6bd86e262398175ff129a404cf90c36c912b75eb4daef159f3b8d599bab6cb4",
+    "exec_count": 2,
+    "wall_ms": 513,
+    "flags": [],
+    "reproduces_run_id": null,
+    "reproduced": false,
+    "scores_visible": true,
+    "error": null,
+    "started_at": "2026-11-30T04:40:43.789Z",
+    "finished_at": "2026-11-30T04:40:49.727Z",
+    "created_at": "2026-11-30T04:42:20.040Z"
+   }
+  ],
+  "metrics_withheld": true,
+  "cost": {
+   "withheld": true,
+   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+   "micro_usd": "21855635",
+   "provenance": "agent-log",
+   "sessions": 4,
+   "turns": 426
+  },
+  "authorship": {
+   "algo_version": 11,
+   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+   "authorship_sha256": "e9c60ec4f35e352238b82c82042ccf592e34b21ce34fa2ca1396834b8ce4c17e",
+   "summary": {
+    "algo_version": 11,
+    "lines_total": 1312,
+    "authored": 1020,
+    "pasted": 0,
+    "read": 48,
+    "absent": 244,
+    "authored_coverage": "0.777439024",
+    "micro_usd_per_surviving_line": null,
+    "dead_spend": "0.300429477"
+   },
+   "dead_spend": {
+    "share": "0.300429477",
+    "dead_micro_usd": null,
+    "priced_micro_usd": null,
+    "authoring_micro_usd": null,
+    "dead_sessions": 2,
+    "sessions": 4
+   }
+  },
+  "build_wall_ms": 43513988,
+  "generated_strategy_note": null,
+  "downloads": []
+ },
+ "quota_watch": {
+  "latest_snapshot_file": "token-radar-quota-watch-2026-11-30-1001.json",
+  "note": "Quota-watch reading of 30 Nov 10:01 WIB predates the v2.3 submissions (it read v2.1 at #360 of 22,962, 94.8037%). The v2.3 recovery entry's leaderboard rank is pending the next periodic reading (30 Nov 16:01 WIB).",
+  "v23_rank": null
+ }
+}

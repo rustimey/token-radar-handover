@@ -1,0 +1,181 @@
+{
+ "generated_at": "2026-11-30T12:15:45+07:00",
+ "generated_by": "Kimo pack builder script (deterministic analysis of the sealed snapshot bytes)",
+ "source": {
+  "path_in_kit": "input/snapshot.json",
+  "sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+  "bytes": 247940,
+  "note": "snapshot.json itself is NOT included in this pack (excluded by the pack order); this audit describes its schema."
+ },
+ "top_level": {
+  "as_of": "2026-11-14",
+  "source": "DefiLlama https://api.llama.fi/protocols, fetched 2026-11-14T01:18:33.201Z",
+  "floor_usd": 50000000,
+  "keys": [
+   "as_of",
+   "source",
+   "floor_usd",
+   "protocols",
+   "watchlist"
+  ]
+ },
+ "segments": {
+  "protocols_total": 758,
+  "watchlist_size": 40,
+  "watchlist_definition": "slugs in `watchlist`: tvl_usd >= floor_usd, no token recorded (gecko_id and symbol null), and not a wrapped/staked/bridged product of a traded protocol (house rule as written in RULES.txt, \"The snapshot\").",
+  "watchlist_rows_all_triple_null": true,
+  "traded_subset_token_and_mcap_present": 144,
+  "mcap_present_any": 144,
+  "token_recorded_any": 416,
+  "pre_token_triple_null": 342
+ },
+ "fields": {
+  "slug": {
+   "types_observed": {
+    "str": 758
+   },
+   "non_null": 758,
+   "null_or_missing": 0
+  },
+  "name": {
+   "types_observed": {
+    "str": 758
+   },
+   "non_null": 758,
+   "null_or_missing": 0
+  },
+  "category": {
+   "types_observed": {
+    "str": 758
+   },
+   "non_null": 758,
+   "null_or_missing": 0
+  },
+  "chains": {
+   "types_observed": {
+    "list": 758
+   },
+   "non_null": 758,
+   "null_or_missing": 0
+  },
+  "tvl_usd": {
+   "types_observed": {
+    "int": 758
+   },
+   "non_null": 758,
+   "null_or_missing": 0
+  },
+  "change_7d": {
+   "types_observed": {
+    "float": 754,
+    "null": 4
+   },
+   "non_null": 754,
+   "null_or_missing": 4
+  },
+  "mcap_usd": {
+   "types_observed": {
+    "null": 614,
+    "int": 144
+   },
+   "non_null": 144,
+   "null_or_missing": 614
+  },
+  "listed_at": {
+   "types_observed": {
+    "str": 645,
+    "null": 113
+   },
+   "non_null": 645,
+   "null_or_missing": 113
+  },
+  "gecko_id": {
+   "types_observed": {
+    "null": 600,
+    "str": 158
+   },
+   "non_null": 158,
+   "null_or_missing": 600
+  },
+  "symbol": {
+   "types_observed": {
+    "null": 342,
+    "str": 416
+   },
+   "non_null": 416,
+   "null_or_missing": 342
+  }
+ },
+ "distinct_categories": 53,
+ "distinct_chains": 303,
+ "ground_truth_target": {
+  "definition": "log10(mcap_usd) of the traded protocols (token + market cap recorded in the snapshot). This is the fitted quantity of the comps model both v2.1 and v2.3 fit on the traded subset and invert to price pre-token protocols; the snapshot itself carries no implied value (RULES.txt, \"The snapshot\").",
+  "fitted_on": "traded subset (see segments.traded_subset_token_and_mcap_present)"
+ },
+ "candidate_feature_stats": {
+  "tvl_usd_all": {
+   "count": 758,
+   "min": 5007171,
+   "median": 33742226.0,
+   "mean": 614379031.485488,
+   "max": 116083653379
+  },
+  "tvl_usd_traded": {
+   "count": 144,
+   "min": 5016411,
+   "median": 29997757.0,
+   "mean": 640157678.048611,
+   "max": 26324198228
+  },
+  "log10_tvl_usd_all": {
+   "count": 758,
+   "min": 6.699592423251973,
+   "median": 7.528153893452621,
+   "mean": 7.702071,
+   "max": 11.064771067739228
+  },
+  "change_7d_all": {
+   "count": 754,
+   "min": -72.7093,
+   "median": -8.233350000000002,
+   "mean": -0.491383,
+   "max": 4448.4747
+  },
+  "change_7d_traded": {
+   "count": 144,
+   "min": -40.0977,
+   "median": -9.26565,
+   "mean": -9.091826,
+   "max": 26.7014
+  },
+  "mcap_usd_traded": {
+   "count": 144,
+   "min": -1,
+   "median": 8344538.5,
+   "mean": 107959622.694444,
+   "max": 2646363290
+  },
+  "log10_mcap_usd_traded_target": {
+   "count": 128,
+   "min": 4.684225781068716,
+   "median": 7.029610082792531,
+   "mean": 7.041483,
+   "max": 9.422649463438878
+  },
+  "traded_with_zero_mcap": 15,
+  "age_days_all": {
+   "count": 645,
+   "min": 2,
+   "median": 677,
+   "mean": 748.353488,
+   "max": 1851
+  },
+  "age_days_traded": {
+   "count": 106,
+   "min": 80,
+   "median": 1004.5,
+   "mean": 1004.311321,
+   "max": 1850
+  }
+ }
+}

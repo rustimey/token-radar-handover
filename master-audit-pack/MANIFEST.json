@@ -1,0 +1,286 @@
+{
+ "generated_at": "2026-11-30T12:22:31.233567+07:00",
+ "repo": "rustimey/token-radar-handover",
+ "branch": "main",
+ "pack": "master-audit-pack",
+ "exclusions": [
+  "*.tar.gz bundles",
+  "*.jsonl session files",
+  "credentials",
+  "raw transcripts",
+  "snapshot.json (described by snapshot-schema-audit.json instead)",
+  "MANIFEST.json itself is not listed in files[]"
+ ],
+ "withheld": [
+  "divisi02-ni29 verbatim files (kit RULES.txt/competition.yaml, repo main.py @acc8ce7, tools/render_ni29.py, entry.png, SCREENSHOTS.md) — not copied: the ni29 workspace listing failed a runtime execution-risk check during pack assembly and copying that content into a repository requires the user's explicit approval. See divisi02-ni29/HUB-107-status.md."
+ ],
+ "file_count": 36,
+ "total_bytes": 3342982,
+ "files": [
+  {
+   "path": "divisi01-token-radar/RULES-part1.txt",
+   "bytes": 35032,
+   "sha256": "b452217594256a88668b821ca3bcda1ec072cca524f30a8252f2e201152e7a3a",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/RULES-part2.txt",
+   "bytes": 38930,
+   "sha256": "f4f395f3ea64c9c0cb48f6dbb06ef4c7710c1e27fe49f9464903fda21cfb721b",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/RULES-part3.txt",
+   "bytes": 30654,
+   "sha256": "4ac19fe63794e5721b4f36461717fe393838da43e4054b3d94a12d7c1f209888",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/RULES.txt",
+   "bytes": 104616,
+   "sha256": "ce3258ff519747945566c8839118f410cd37c097b29f9d1efe3af0bb92ee25d6",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/competition.yaml",
+   "bytes": 62929,
+   "sha256": "86f07ff7bdbc8699f3afae270c3b4401a198395ec83db05e4109f4616165e188",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/gate-specs-complete.md",
+   "bytes": 17341,
+   "sha256": "ea61a642acdaf5f49da9be457a6764215cee54dfcad76f32f853177eab506451",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/snapshot-schema-audit.json",
+   "bytes": 4123,
+   "sha256": "3b9de06690413e7ac98af683eb019531276d4aeeb134adf31bfc758b4b29e549",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/top10-judge-patterns.md",
+   "bytes": 27108,
+   "sha256": "89c684323af7348a9701add259f106b0de85131eaf9adca9797eb3a3a3eba4da",
+   "source_modified": "2026-11-29T21:23:48+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/SCREENSHOTS.md",
+   "bytes": 791,
+   "sha256": "9c975547c73e0518d5033bfd79dc043c6089b731c1db505cef4b1e6d60cff20f",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/board.json",
+   "bytes": 264660,
+   "sha256": "09c122d5f32743a7881fd2aedd643dd8ec3e543e82ae4ef6400502d78ed3ed8c",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/dashboard/00-model.js",
+   "bytes": 23724,
+   "sha256": "77c245c166aeea94dccf3f308378e73e0c4b9a0fb3499d13e94dcd07bd6c32f9",
+   "source_modified": "2026-11-17T15:43:16+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/dashboard/app.css",
+   "bytes": 5596,
+   "sha256": "dd2d70831493a003a2ae1662c05308e35e74a4cd73ea5c55a7afb4c9eb088371",
+   "source_modified": "2026-11-17T15:44:53+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/dashboard/app.js",
+   "bytes": 22147,
+   "sha256": "fa1d2b30cf1cf2b31dd68ae9b1ab175fc7bb524b7c08b0ae12e074ca8a763966",
+   "source_modified": "2026-11-17T15:44:42+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/dashboard/index.html",
+   "bytes": 482,
+   "sha256": "f192ed722be2b4b6563273af3c4663570339c24857a6c2b9396967902da92c57",
+   "source_modified": "2026-11-17T15:40:04+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/dossier-head-65536B.txt",
+   "bytes": 65536,
+   "sha256": "2da1546a575d8cadd33383a276e96f0a4db39a00c7ed4c12537fef2dcffab337",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/main.ts",
+   "bytes": 3781,
+   "sha256": "9ef9d544e35a2749f181de6873cae00836dde2afae2da7be134972d1794a95ec",
+   "source_modified": "2026-11-17T15:13:54+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/screenshots/1-board.png",
+   "bytes": 373549,
+   "sha256": "1b6150c9cc9918fec6b5750e8f0bfe2eb689fda4db016623e20df8aab5b3a371",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1G2zNHjD5re5jtESEWHyNAmogNaEuI6bv",
+   "dimensions_px": "1440x1100"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/screenshots/2-detail.png",
+   "bytes": 309134,
+   "sha256": "1a5affbf65a090552ddc4db2aef4c33c051a509cab1ce84644a5877e9c7db28b",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1Gg9NmnyY5WN33ENziaP24MH-SQes3r1g",
+   "dimensions_px": "1440x1100"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/screenshots/3-screen.png",
+   "bytes": 364576,
+   "sha256": "3d04964c9160c101e264830b4bfe25c00cbc7853381ee582eeecf1c09f97589f",
+   "source_modified": "2026-11-29T21:21:52+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "17tOZIC85byjvJpg8OOa5J0Jt157z5KV7",
+   "dimensions_px": "1440x1100"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/tools/shot.mjs",
+   "bytes": 1676,
+   "sha256": "090c007a4dbdcced0fdd07b1b7d503b2804156fc2b400855aa6a0610280954be",
+   "source_modified": "2026-11-17T15:15:39+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.1/vendor/makefun-board.ts",
+   "bytes": 19788,
+   "sha256": "9ca51b6e5cd84fe46cb0efa61e2ea99365a1fb0e21f2b75e6007f977f0dc326e",
+   "source_modified": "2026-11-17T15:07:40+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/SCREENSHOTS.md",
+   "bytes": 977,
+   "sha256": "96ad657f55ef36dffcc6f6ebfaa2fe4eb12df1016ab3c165c3e44adcb81cb9cb",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/board.json",
+   "bytes": 342167,
+   "sha256": "422ed7c682143be0b0da50112b03fbd7cb030605c2dbe8e909407d6d04b55436",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/dashboard/00-model.js",
+   "bytes": 32364,
+   "sha256": "414681800cbf10efb0d341dc088c025e772f41ad43abbae503d6f53cc9dff972",
+   "source_modified": "2026-11-30T08:32:21+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/dashboard/app.css",
+   "bytes": 6955,
+   "sha256": "da3ebc048794d01d2b529364586f96d0415034d7ef3d1a9fe2e3217a39c7b9ae",
+   "source_modified": "2026-11-30T08:33:21+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/dashboard/app.js",
+   "bytes": 23171,
+   "sha256": "f371cb8b823246a44b6d909b72cb22fbc162050d191336b4433ba92f49fd8cd6",
+   "source_modified": "2026-11-30T08:35:23+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/dashboard/index.html",
+   "bytes": 1473,
+   "sha256": "820b9d329c85cc0c8f473a3b6ea4377bbe6d92b25686994af1ab78301c6da379",
+   "source_modified": "2026-11-30T08:33:21+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/dossier-head-65536B.txt",
+   "bytes": 65536,
+   "sha256": "86439f22708410c61c2b0a275174c6a191d56a87b2db325e7f46ec7205c1a77c",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/main.ts",
+   "bytes": 3981,
+   "sha256": "235f8968a7ee09320f03c96bc8dd7d782c778f7908f3d6e2b0b9ec26b74697f5",
+   "source_modified": "2026-11-29T23:54:06+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/screenshots/01-board.png",
+   "bytes": 205098,
+   "sha256": "0e60990a524cc453369f39e531a329621ef229759a223ccd87677780f62d3216",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1AVMRKb0H6F7BenbGJ3YmOAn6IqRkgYsf",
+   "dimensions_px": "1440x1119"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/screenshots/02-detail.png",
+   "bytes": 502149,
+   "sha256": "3b4da712bd38f040a6ac22d7bd49a0bf5c3c757e4cbf5459cdb796c5613902e6",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1CWwbFugt2Q0mvfsvNAuTia3vfgJpEpJV",
+   "dimensions_px": "1440x873"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/screenshots/03-model.png",
+   "bytes": 316083,
+   "sha256": "ad910ee9ea3a20e4b4a416f418eec498418b11162a9f850004bb3ef50d875630",
+   "source_modified": "2026-11-30T11:39:12+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1w-DlCGVPj6pTFeGtnRH6QagOwiAGuDpZ",
+   "dimensions_px": "1330x1200"
+  },
+  {
+   "path": "divisi01-token-radar/v2.3-ccf9867/vendor/makefun-board.ts",
+   "bytes": 19788,
+   "sha256": "9ca51b6e5cd84fe46cb0efa61e2ea99365a1fb0e21f2b75e6007f977f0dc326e",
+   "source_modified": "2026-11-29T23:43:10+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v21-glm-20-judgments.json",
+   "bytes": 38296,
+   "sha256": "78cd9b09e9ce36427d70e5931973b131c905189d3e639f6d70eeb0d361a7bd2d",
+   "source_modified": "2026-11-29T21:24:49+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi01-token-radar/v23-active-submission.json",
+   "bytes": 6827,
+   "sha256": "0a2e0b729d28dbacde1b868ae30de22d85f0daa20053a0c4c96b390cbd5440ed",
+   "source_modified": "2026-11-30T11:54:09+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/HUB-107-status.md",
+   "bytes": 1944,
+   "sha256": "7688ed82512c2497e8c91739df25f14f8a46f5b0cb6162da801bc249428c0297",
+   "source_modified": "2026-11-30T12:15:45+07:00",
+   "delivery": "github"
+  }
+ ],
+ "binary_delivery_note": "The GitHub push tool (push_files / create_or_update_file via the connector) carries UTF-8 text only and rejects binary PNGs. The 6 PNG screenshots are therefore delivered via Google Drive with anyone-with-the-link read access; their SHA-256 in this manifest is the integrity anchor — any copy whose hash matches is the exact artifact. Verified 2026-11-30: anonymous download of 01-board.png (v2.3) returned 205098 bytes, SHA-256 matching this manifest, PNG 1440x1119."
+}
