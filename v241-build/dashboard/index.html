@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Launch Radar: implied launch values, empirical launch odds and costed farm plans for pre-token protocols, fitted from the snapshot's traded peers.">
+<title>Launch Radar — the pre-token value board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><span class="mark">◉</span><div><h1>Launch Radar</h1>
+<p class="tagline">What every protocol with no token yet would be worth if it launched at its current record — plus the empirical odds it launches at all, and what farming it pays per hour.</p></div></div>
+<nav class="views"><a href="#board" id="nav-board">Board</a><a href="#model" id="nav-model">Model &amp; screening</a></nav>
+<p class="meta" id="meta-line"></p>
+</header>
+<main>
+<section id="view-board"></section>
+<section id="view-detail" hidden></section>
+<section id="view-model" hidden></section>
+</main>
+<footer class="foot"><p>Implied value is a fitted estimate, not a price prediction and not a promise that a token is issued. Launch odds are shrunk historical frequencies, not forecasts. The band under each value is the central ~60% of held-out outcomes for traded peers of similar size — 3:2 odds, not a guarantee.</p></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
