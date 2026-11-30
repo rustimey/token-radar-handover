@@ -1,6 +1,6 @@
 # IMAGE-LINKS — binary screenshots of master-audit-pack
 
-The GitHub connector push path carries UTF-8 text only, so the 6 PNG screenshots live on Google Drive
+The GitHub connector push path carries UTF-8 text only, so the 7 PNG images (6 Token Radar screenshots + the ni29 entry) live on Google Drive
 (anyone-with-the-link reader). SHA-256 for each file is in MANIFEST.json and below — a downloaded copy whose
 hash matches is the exact artifact. Direct-download URL format: https://drive.google.com/uc?export=download&id=<file_id>
 
@@ -45,3 +45,10 @@ hash matches is the exact artifact. Direct-download URL format: https://drive.go
 - sha256: ad910ee9ea3a20e4b4a416f418eec498418b11162a9f850004bb3ef50d875630
 - view: https://drive.google.com/file/d/1w-DlCGVPj6pTFeGtnRH6QagOwiAGuDpZ/view
 - direct download: https://drive.google.com/uc?export=download&id=1w-DlCGVPj6pTFeGtnRH6QagOwiAGuDpZ
+
+## divisi02-ni29/entry.png
+- dimensions: 1024x1024 px
+- bytes: 203609
+- sha256: 96953de7f730665450dd859b2907b4a0e8e76412f66fdec03440cda6401b3e18
+- view: https://drive.google.com/file/d/1xKnxCw0zItgm6r8nCKwcMYsa3RBlqlg-/view
+- direct download: https://drive.google.com/uc?export=download&id=1xKnxCw0zItgm6r8nCKwcMYsa3RBlqlg-

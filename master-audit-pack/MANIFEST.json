@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T12:22:31.233567+07:00",
+ "generated_at": "2026-11-30T12:31:29.963133+07:00",
  "repo": "rustimey/token-radar-handover",
  "branch": "main",
  "pack": "master-audit-pack",
@@ -11,11 +11,9 @@
   "snapshot.json (described by snapshot-schema-audit.json instead)",
   "MANIFEST.json itself is not listed in files[]"
  ],
- "withheld": [
-  "divisi02-ni29 verbatim files (kit RULES.txt/competition.yaml, repo main.py @acc8ce7, tools/render_ni29.py, entry.png, SCREENSHOTS.md) — not copied: the ni29 workspace listing failed a runtime execution-risk check during pack assembly and copying that content into a repository requires the user's explicit approval. See divisi02-ni29/HUB-107-status.md."
- ],
- "file_count": 36,
- "total_bytes": 3342982,
+ "withheld": [],
+ "file_count": 45,
+ "total_bytes": 3801972,
  "files": [
   {
    "path": "divisi01-token-radar/RULES-part1.txt",
@@ -276,11 +274,76 @@
   },
   {
    "path": "divisi02-ni29/HUB-107-status.md",
-   "bytes": 1944,
-   "sha256": "7688ed82512c2497e8c91739df25f14f8a46f5b0cb6162da801bc249428c0297",
-   "source_modified": "2026-11-30T12:15:45+07:00",
+   "bytes": 2016,
+   "sha256": "382394c013a934543b94f33be0466bb7b7d7e0ec155e57359c6d45e12902c8ea",
+   "source_modified": "2026-11-30T12:31:21.618383+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/RULES-part1.txt",
+   "bytes": 32884,
+   "sha256": "4ba9db163b901917e5b1598a54284b2467c69676b2812d321b64ca2347ddc3a4",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/RULES-part2.txt",
+   "bytes": 33258,
+   "sha256": "7cbaef412a6cfcce249bd2879b6704f8a56c365920933def06584e0d37c9f44d",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/RULES-part3.txt",
+   "bytes": 31925,
+   "sha256": "4c345621f6a0756725d856b2bac94d0626c6223a18c63231044a8ff6b277b97e",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/RULES.txt",
+   "bytes": 98067,
+   "sha256": "fcf35c04ce49c31fd1a2c056615426f49e399ab50f98af873b1169f7f24a4f64",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/SCREENSHOTS.md",
+   "bytes": 710,
+   "sha256": "490502e666e7cca0c0625bcef40e0aba08a6a57aac1eca1c1a59ea44a8f114ab",
+   "source_modified": "2026-11-30T12:31:29.949746+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/competition.yaml",
+   "bytes": 46283,
+   "sha256": "8ae4b045e93ad8adad7d75116f899d5024e6a41d0d4d0a6bc18f9770fe75bd20",
+   "source_modified": "1970-01-01T07:00:00+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/entry.png",
+   "bytes": 203609,
+   "sha256": "96953de7f730665450dd859b2907b4a0e8e76412f66fdec03440cda6401b3e18",
+   "source_modified": "2026-11-30T10:12:08.262067+07:00",
+   "delivery": "google-drive (anyone-with-the-link reader); see IMAGE-LINKS.md",
+   "drive_file_id": "1xKnxCw0zItgm6r8nCKwcMYsa3RBlqlg-",
+   "dimensions_px": "1024x1024"
+  },
+  {
+   "path": "divisi02-ni29/main.py",
+   "bytes": 1431,
+   "sha256": "5641ab75ae81ab05176bd3022b0285f76e24dffa4e2cbbc41080826c0b195fca",
+   "source_modified": "2026-11-30T08:42:00.062108+07:00",
+   "delivery": "github"
+  },
+  {
+   "path": "divisi02-ni29/tools/render_ni29.py",
+   "bytes": 10751,
+   "sha256": "ba82db096de27268035ce82756b67b98bc29ffb3323dffc7d70e2a72a14f75e8",
+   "source_modified": "2026-11-30T10:11:23.524067+07:00",
    "delivery": "github"
   }
  ],
- "binary_delivery_note": "The GitHub push tool (push_files / create_or_update_file via the connector) carries UTF-8 text only and rejects binary PNGs. The 6 PNG screenshots are therefore delivered via Google Drive with anyone-with-the-link read access; their SHA-256 in this manifest is the integrity anchor — any copy whose hash matches is the exact artifact. Verified 2026-11-30: anonymous download of 01-board.png (v2.3) returned 205098 bytes, SHA-256 matching this manifest, PNG 1440x1119."
+ "binary_delivery_note": "The GitHub push tool (push_files / create_or_update_file via the connector) carries UTF-8 text only and rejects binary PNGs. The 7 PNG images (6 Token Radar screenshots + ni29 entry.png) are therefore delivered via Google Drive with anyone-with-the-link read access; their SHA-256 in this manifest is the integrity anchor — any copy whose hash matches is the exact artifact. Verified 2026-11-30: anonymous downloads of v2.3 01-board.png and ni29 entry.png returned byte-identical copies (SHA-256 matching this manifest). Divisi 02 verbatim files were added 2026-11-30 after Tommy's explicit SETUJU approval."
 }
