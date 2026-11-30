@@ -1,0 +1,229 @@
+{
+  "submission_id": "01a22ac1-3edb-7402-9c23-d31f1aa4947b",
+  "competition": "token-radar-01",
+  "view": "owner",
+  "stage": "scored",
+  "outcome": null,
+  "round": 5,
+  "checks": [
+    {
+      "fix": null,
+      "check": "account_wallet",
+      "reason": "wallet 83UYFd7iX1Lrtpnq41K3Knwc5fEJGzruhgtHQnM1V7hC, which signed the entry, is one of the account's entry wallets (2 in all)",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "competition_open",
+      "reason": "token-radar-01 takes entries until 2026-12-14T10:00:00.000Z",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "quota",
+      "reason": "within token-radar-01's entry quota (5 per UTC day, and the competition's total where it sets one) and the account's GitHub budget. An account's reputation can lower either cap. Those caps are a day's cap and the competition's total, never the daily limit or the hard limit; a total lowered so is never told as a number, and GET /api/competitions/token-radar-01/quota tells the account what is left of each before it spends an attempt.",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "form",
+      "reason": "the form is well formed: bundle:67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c at ccf9867dc78367fa0a57789e3732b56a45c473e6, one source bundle, one transcript bundle",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "entry_signature",
+      "reason": "signed by wallet 83UYFd7iX1Lrtpnq41K3Knwc5fEJGzruhgtHQnM1V7hC (the payout wallet), issued at 2026-11-30T04:40:34.433Z",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "repo_owner",
+      "reason": "bundle:67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c@ccf9867dc783: .makefun/freshness.json names wallet 83UYFd7iX1Lrtpnq41K3Knwc5fEJGzruhgtHQnM1V7hC, one of the account's entry wallets",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "repo_public",
+      "reason": "a source bundle has no repository to read: it is sealed until token-radar-01's deadline (2026-12-14T10:00:00.000Z), and its code stays its entrant's and admins' only after it",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "license_osi",
+      "reason": "bundle:67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c@ccf9867dc783: LICENSE declares SPDX-License-Identifier: MIT, OSI-approved",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "repo_created_after_open",
+      "reason": "bundle:67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c@ccf9867dc783: the history begins at 67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c, anchored to drand round 34388956, emitted 2026-11-29T16:37:12.000Z, after the competition opened at 2026-11-14T10:00:00.000Z",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "commit_in_repo",
+      "reason": "ccf9867dc78367fa0a57789e3732b56a45c473e6 is reached by a ref of the source bundle, whose history has the single root 67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "duplicate_snapshot",
+      "reason": "no other account's earlier entry holds these files",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "source_bundle",
+      "reason": "source_bundle is a v2 git bundle of 2248481 bytes whose header names one ref, refs/heads/submission; its sha256 a769c6d9497384a8a9faa58fe0e9985c19fbf05e0b55d37f7f807a30420f813e is the one the signed Source line names. It is sealed until 2026-12-14T10:00:00.000Z, and its code stays its entrant's and admins' only after it",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "sponsor_self_entry",
+      "reason": "token-radar-01 is a house competition: it has no sponsor of its own to keep out",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "committed_secret",
+      "reason": "bundle:67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c@ccf9867dc783: no secret was submitted for this competition, so no value to find in its history",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "security_audit",
+      "reason": "make.fun's security audit found nothing malicious in the entry's code.",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "repo_readme",
+      "reason": "a source bundle has no GitHub repository to show a README or an About",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "repo_about",
+      "reason": "a source bundle has no GitHub repository to show a README or an About",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "transcripts_present",
+      "reason": "4 agent sessions parsed (4 muse-app)",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "transcripts_recorded",
+      "reason": "every session is a log a harness recorded or a file exported from its record (4 sessions)",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_wellformed",
+      "reason": "4 sessions, 954 messages: every timestamp present and in order, 449 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_in_window",
+      "reason": "all 878 timestamps lie between the opening at 2026-11-14T10:00:00.000Z and the receipt at 2026-11-30T04:40:37.334Z",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_committed",
+      "reason": "the Transcripts sha256 of the uploaded bundle (9d12a081c6aff212ae54df22ecab3509d3e9a3f055881cb77da6e22d1630235a) is the one the signed entry message names; the entry's leaf in the entries root is checked once the root is committed on chain",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_reproduces",
+      "reason": "the transcripts account for 1020 of 1312 counted lines (77.7%: 1020 authored, 0 pasted), at least 30% required; the entrypoint main.ts has 60 authored lines",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_on_task",
+      "reason": "the harness names no task terms",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "thinking_turns",
+      "reason": "365 assistant turns with text or thinking, at least 5 required",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_priced",
+      "reason": "14 usage records, each priced to a known model",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_revised",
+      "reason": "dashboard/00-model.js takes its final content from 11 messages that write or edit it (the entrypoint main.ts from 3), at least 2 required",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_fresh",
+      "reason": "only 726 of 1020 credited lines (71.1%) come from sessions that show the anchor line (makefun anchor 67cbd6688d0d5f7d35e4278fa0057fa5a0aec77c round 34388956) before their first counted write, every one required: sessions/muse-app/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl (294 credited lines) never shows it; 2 of 2 git commit outputs after the quote name commits of the history after the anchor. This is a note: the entry is not rejected, and its reward, if it places, is paid as any other. Run init before your agent writes any file, a draft included: thinking_fresh counts a session's credited lines only where the session shows init's anchor line before its first counted write, so one file it wrote before the line appeared leaves out every line it wrote, those written after it too. A session begun after init shows the line by running init again first: in the repository init began, it writes nothing and prints the same line",
+      "status": "skip"
+    },
+    {
+      "fix": null,
+      "check": "transcripts_run_record",
+      "reason": "the run record matches the upload: a typed prompt, the agent facts, a system prompt uploaded, instruction files collected (1), no MCP server listed and every one the sessions used among them",
+      "status": "pass"
+    },
+    {
+      "fix": null,
+      "check": "thinking_own_work",
+      "reason": "1020 of the deliverable's 1312 counted lines are the agent's own writing; 0 sit in runs from another entry's files and 0 in runs from downloads, under the bar",
+      "status": "pass"
+    }
+  ],
+  "problem": null,
+  "next_steps": [
+    {
+      "action": "wait",
+      "method": "GET",
+      "href": "/api/submissions/01a22ac1-3edb-7402-9c23-d31f1aa4947b/status",
+      "until": "2026-12-14T10:00:00.000Z",
+      "why": "Scored on the dev phase. Entries close at 2026-12-14T10:00:00.000Z, and the result follows."
+    }
+  ],
+  "deadlines": {
+    "entries_close": "2026-12-14T10:00:00.000Z",
+    "final_window_start": "2026-12-14T10:10:00.000Z",
+    "result_due": "2026-12-28T22:10:00.000Z",
+    "challenge_ends": null,
+    "claim_deadline": null
+  },
+  "challenge_window_seconds": 0,
+  "payout": null,
+  "onchain": {
+    "cluster": "mainnet",
+    "program_id": "sHC7T46CaBxEdRZjZCVX5D1o9cyomsr4oUA1bHH2MDd",
+    "escrow": "HD6as9UHeN5RwtzgmWmBWbdTaYtTXGNjfXag3Rgby8Rf",
+    "escrow_status": "open",
+    "entries_root": null,
+    "entry_leaf": null,
+    "result_sha256": null,
+    "payout_root": null,
+    "txs": {
+      "commit": null,
+      "post": null,
+      "claim": null
+    },
+    "explorer": "https://explorer.solana.com/address/HD6as9UHeN5RwtzgmWmBWbdTaYtTXGNjfXag3Rgby8Rf"
+  },
+  "final_pick": null,
+  "judge_state": "rated",
+  "claim_code": "AF-G6E3G-NRRV0-93AVS-37SAX",
+  "identical_text_of": null
+}
