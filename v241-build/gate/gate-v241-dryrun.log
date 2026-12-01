@@ -1,0 +1,44 @@
+7 session file(s): 7 named with --session, 0 matched to the repository, 0 started above it and working on it, 0 the parent or a subagent of another
+  sessions/muse-app/01131683-171c-4809-9b72-78bdff64840a.jsonl  muse-app  177 turns  576 lines kept, 23709 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl
+    with 18 usage row(s) from --muse-usage
+  sessions/muse-app/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl  muse-app  123 turns  whole file
+    from /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/8ba51522-8d0a-4844-82f5-29049377a5b3.jsonl  muse-app  29 turns  126 lines kept, 71 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-8ba51522-8d0a-4844-82f5-29049377a5b3/sessions/8ba51522-8d0a-4844-82f5-29049377a5b3.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl  muse-app  71 turns  whole file
+    from /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/9ebe94e1-02a8-40ef-9643-5477021d9019.jsonl  muse-app  58 turns  whole file
+    from /home/hatch/agents/agent-9ebe94e1-02a8-40ef-9643-5477021d9019/sessions/9ebe94e1-02a8-40ef-9643-5477021d9019.jsonl
+    with 1 usage row(s) from --muse-usage
+  sessions/muse-app/a3bd34d3-0f0d-4183-b5b0-8ad495b34914.jsonl  muse-app  27 turns  97 lines kept, 183 earlier records (before this repository was first named; of them the developer message in force then is kept) left out
+    from /home/hatch/agents/agent-a3bd34d3-0f0d-4183-b5b0-8ad495b34914/sessions/a3bd34d3-0f0d-4183-b5b0-8ad495b34914.jsonl
+    with 2 usage row(s) from --muse-usage
+  sessions/muse-app/ba1dd9c7-2a63-4dfd-93f4-6ba5c1e290c1.jsonl  muse-app  41 turns  138 lines
+    from /home/hatch/agents/agent-ba1dd9c7-2a63-4dfd-93f4-6ba5c1e290c1/sessions/ba1dd9c7-2a63-4dfd-93f4-6ba5c1e290c1.jsonl
+    with 1 usage row(s) from --muse-usage
+--muse-usage /home/hatch/workspace/makefun/token-radar-v24/muse-usage.jsonl: 58 usage rows read, 25 attached to the Muse app sessions above
+  33 from before the build, left out as expected: the newest rows of a long-lived agent reach back before it; nothing to fix
+3 instruction file(s):
+  context/explicit/system-prompt-for-bundle.txt  system-prompt
+    from /home/hatch/workspace/makefun/token-radar-v23/system-prompt-for-bundle.txt
+  context/repo/_parent-4/AGENTS.md  instructions
+    from /home/hatch/AGENTS.md
+  context/user/muse-app/workspace/system/system_prompt.md  system-prompt
+    from /home/hatch/workspace/system/system_prompt.md
+removed before bundling: 292 email addresses, 762 home paths, 660 usernames, 49 credentials
+run record:
+  prompt (typed, from sessions/muse-app/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl): "Lanjut"
+  system prompt: uploaded
+  instruction files: collected (1 file)
+  MCP servers: none used
+warning: /home/hatch/agents/agent-01131683-171c-4809-9b72-78bdff64840a/sessions/01131683-171c-4809-9b72-78bdff64840a.jsonl: a Muse app session cut to this repository's work: 23709 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-14f30aa8-137f-4643-8e77-b277ad3f1d56/sessions/14f30aa8-137f-4643-8e77-b277ad3f1d56.jsonl: a Muse app session whose tool calls never name this repository is taken whole: records from before the build may be in it, and a session that began before the competition opened is rejected (thinking_in_window)
+warning: /home/hatch/agents/agent-8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6/sessions/8f5feae7-4323-4c5a-9c0a-6f632ef1b6b6.jsonl: a Muse app session whose tool calls never name this repository is taken whole: records from before the build may be in it, and a session that began before the competition opened is rejected (thinking_in_window)
+warning: /home/hatch/agents/agent-9ebe94e1-02a8-40ef-9643-5477021d9019/sessions/9ebe94e1-02a8-40ef-9643-5477021d9019.jsonl: a Muse app session whose tool calls never name this repository is taken whole: records from before the build may be in it, and a session that began before the competition opened is rejected (thinking_in_window)
+warning: /home/hatch/agents/agent-a3bd34d3-0f0d-4183-b5b0-8ad495b34914/sessions/a3bd34d3-0f0d-4183-b5b0-8ad495b34914.jsonl: a Muse app session cut to this repository's work: 183 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+warning: /home/hatch/agents/agent-8ba51522-8d0a-4844-82f5-29049377a5b3/sessions/8ba51522-8d0a-4844-82f5-29049377a5b3.jsonl: a Muse app session cut to this repository's work: 71 earlier record(s), from before this repository was first named, left out; of them the developer message in force then is kept
+dry run: nothing written
